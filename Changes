@@ -19,7 +19,7 @@ Revision history for API-Docker
     so `$c->storage->root_fs->snapshot->name`), grafted from v1.55 through
     `maint/spec-overlay.yaml`. Measured on Docker Engine 29.8.0 (API 1.56):
     a created container answers Storage.RootFS.Snapshot.Name
-    `overlayfs` next to a null GraphDriver. Podman 5.8.4 was not
+    `overlayfs`, and the capture carries no GraphDriver key. Podman 5.8.4 was not
     measured. Before, it was reachable only in `unknown_fields`.
 
   - A response body that is a bare JSON scalar (`null`, `true`, `"text"`)
