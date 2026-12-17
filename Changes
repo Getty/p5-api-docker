@@ -2,6 +2,18 @@ Revision history for API-Docker
 
 {{$NEXT}}
 
+  - `containers->list` entries carry a typed `health`
+    (`API::Docker::Type::ContainerSummary::Health`: `status`,
+    `failing_streak`), grafted from v1.55 through `maint/spec-overlay.yaml`.
+    Measured on Docker Engine 29.8.0 (API 1.56): a container with
+    a healthcheck answers `{"Status":"healthy","FailingStreak":0}` in the
+    list, without an inspect; one without answers `Status` `none`.
+    Podman 5.8.4 was not measured. The spec says the field arrived in
+    v1.52; its `since` says 1.55, the oldest spec checked in that has it.
+    Before, it was reachable only in `unknown_fields`. The overlay loader
+    now carries an inline object's own fields, order and `since` along
+    with a grafted field.
+
   - A response body that is a bare JSON scalar (`null`, `true`, `"text"`)
     is decoded whichever JSON backend JSON::MaybeXS picks. With a backend
     that refuses such a text by default -- measured on Cpanel::JSON::XS

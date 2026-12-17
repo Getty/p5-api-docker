@@ -121,6 +121,18 @@ sub apply_overlay {
     $target->{properties}{ $f->{field} } = $prop;
     push @{ $spec->{order}{ $f->{class} } }, $f->{field};
     $since{ $f->{class} }{ $f->{field} } = $overlay->{since};
+    # An inline object inside the grafted field brings its own field order,
+    # keyed by path, renamed from where the source has it to where it lands.
+    my $from_path = $f->{from};
+    my $to_path   = $f->{class}.'.'.$f->{field};
+    for my $path (keys %{ $src->{order} }) {
+      next unless $path eq $from_path || index($path, $from_path.'.') == 0;
+      (my $dest = $path) =~ s/^\Q$from_path\E/$to_path/;
+      $spec->{order}{$dest} = $src->{order}{$path};
+      # Everything inline below the grafted field is as new as the field.
+      $spec->{overlay_source}{$dest} = $overlay->{source};
+      $since{$dest}{$_} = $overlay->{since} for @{ $src->{order}{$path} };
+    }
     $take->($prop);
   }
   # A taken definition keeps the order it has in the source, including the
@@ -506,7 +518,10 @@ sub expected_model {
         order => [ ordered_properties($spec, $inner_path) ],
       };
       $model{$inner_class}{flat_order} //= $model{$inner_class}{order};
-      $model{$inner_class}{props}{$_} = { schema => $inner->{properties}{$_}, path => $inner_path }
+      $model{$inner_class}{source} //= $spec->{overlay_source}{$inner_path}
+        if $spec->{overlay_source}{$inner_path};
+      $model{$inner_class}{props}{$_} = { schema => $inner->{properties}{$_}, path => $inner_path,
+                                          since => $spec->{overlay_since}{$inner_path}{$_} }
         for keys %{ $inner->{properties} // {} };
       $add_inline->($inner_path);
     }

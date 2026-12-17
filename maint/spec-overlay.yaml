@@ -30,3 +30,10 @@ fields:
   - class:  Network
     field:  Status
     from:   NetworkInspect.Status
+
+  # ContainerSummary.Health is the summary a container list carries (Status
+  # and FailingStreak, no Log), new in v1.52. It is an inline object, so the
+  # generator names the class ContainerSummary::Health.
+  - class:  ContainerSummary
+    field:  Health
+    from:   ContainerSummary.Health
