@@ -2,6 +2,13 @@ Revision history for API-Docker
 
 {{$NEXT}}
 
+  - `API::Docker::Type::ContainerStatsResponse` carries a typed `os_type`,
+    grafted from v1.55 through `maint/spec-overlay.yaml`. Measured on
+    Docker Engine 29.8.0 (API 1.56): a one-shot stats sample of a running
+    Linux container answers os_type `linux`. What a Windows engine answers,
+    and what Podman 5.8.4 answers, was not measured. Before, it was
+    reachable only in `unknown_fields`.
+
   - `containers->list` entries carry a typed `health`
     (`API::Docker::Type::ContainerSummary::Health`: `status`,
     `failing_streak`), grafted from v1.55 through `maint/spec-overlay.yaml`.

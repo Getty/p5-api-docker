@@ -44,3 +44,9 @@ fields:
   - class:  ContainerInspectResponse
     field:  Storage
     from:   ContainerInspectResponse.Storage
+
+  # ContainerStatsResponse.os_type is the OS of the container ("linux" or
+  # "windows"), new in v1.55. A plain string, so no class comes along.
+  - class:  ContainerStatsResponse
+    field:  os_type
+    from:   ContainerStatsResponse.os_type

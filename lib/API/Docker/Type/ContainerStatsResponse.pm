@@ -158,4 +158,14 @@ because deriving it from the Perl name would produce C<Networks>.
 
 =cut
 
+docker os_type => Str, wire => 'os_type', since => '1.55';
+
+=attr os_type
+
+OSType is the OS of the container ("linux" or "windows") to allow
+platform-specific handling of stats. Serialised as C<os_type> -- spelled
+out, because deriving it from the Perl name would produce C<OsType>.
+
+=cut
+
 1;
