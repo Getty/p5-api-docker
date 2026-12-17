@@ -9,6 +9,7 @@ use API::Docker::Type::HostConfig;
 use API::Docker::Type::MountPoint;
 use API::Docker::Type::NetworkSettings;
 use API::Docker::Type::OCIDescriptor;
+use API::Docker::Type::Storage;
 use namespace::clean;
 
 =head1 DESCRIPTION
@@ -265,6 +266,15 @@ docker network_settings => 'NetworkSettings', since => '1.51';
 
 NetworkSettings exposes the network settings in the API. See
 L<API::Docker::Type::NetworkSettings>.
+
+=cut
+
+docker storage => 'Storage', since => '1.55';
+
+=attr storage
+
+Information about the storage used by the container. See
+L<API::Docker::Type::Storage>.
 
 =cut
 

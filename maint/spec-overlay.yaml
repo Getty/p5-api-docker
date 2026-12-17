@@ -37,3 +37,10 @@ fields:
   - class:  ContainerSummary
     field:  Health
     from:   ContainerSummary.Health
+
+  # ContainerInspectResponse.Storage names the snapshotter behind the
+  # container's root filesystem (Storage.RootFS.Snapshot.Name), new in
+  # v1.55. Storage, RootFSStorage and RootFSStorageSnapshot come along.
+  - class:  ContainerInspectResponse
+    field:  Storage
+    from:   ContainerInspectResponse.Storage

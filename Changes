@@ -14,6 +14,14 @@ Revision history for API-Docker
     now carries an inline object's own fields, order and `since` along
     with a grafted field.
 
+  - `containers->inspect` carries a typed `storage`
+    (`API::Docker::Type::Storage` -> `RootFSStorage` -> `RootFSStorageSnapshot`,
+    so `$c->storage->root_fs->snapshot->name`), grafted from v1.55 through
+    `maint/spec-overlay.yaml`. Measured on Docker Engine 29.8.0 (API 1.56):
+    a created container answers Storage.RootFS.Snapshot.Name
+    `overlayfs` next to a null GraphDriver. Podman 5.8.4 was not
+    measured. Before, it was reachable only in `unknown_fields`.
+
   - A response body that is a bare JSON scalar (`null`, `true`, `"text"`)
     is decoded whichever JSON backend JSON::MaybeXS picks. With a backend
     that refuses such a text by default -- measured on Cpanel::JSON::XS
