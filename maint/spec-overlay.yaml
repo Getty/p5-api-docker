@@ -9,6 +9,11 @@
 # taken over here, one at a time, and the definitions only it needs come with
 # it. A field not listed stays in `unknown_fields`, reachable but untyped.
 #
+# `replace: true` takes over a field the base spec already has, keeping its
+# place and its `since`. Without it an overlay entry that names an existing
+# field stops the run. It is for a base declaration the newer spec corrects
+# and a measurement confirms, never for a field that merely changed.
+#
 # Not listed on purpose: ImageInspect.Identity (v1.55). A typed accessor
 # would have to `use` Identity, which requires the whole signature and
 # attestation cluster (SignatureIdentity, PullIdentity, BuildIdentity,
@@ -64,3 +69,20 @@ fields:
   - class:  TaskSpec.Resources
     field:  SwapBytes
     from:   TaskSpec.Resources.SwapBytes
+
+  # Plugin.Config.Interface.Types is the one entry that REPLACES a base field
+  # rather than adding one (karr k118). v1.51 declares its items as
+  # PluginInterfaceType objects {Prefix, Capability, Version}; v1.55 declares
+  # them as strings, and strings are what the daemon sends: measured
+  # 2026-12-18 on Docker Engine 29.8.0 (API 1.56) with vieux/sshfs installed,
+  # GET /plugins and GET /plugins/{name}/json answer
+  # "Types":["docker.volumedriver/1.0"], byte-identical under /v1.41, /v1.51
+  # and /v1.56 -- v1.55 corrects the spec, not the wire. Typed as v1.51 says,
+  # `types` was undef on every engine and the value sat in rejected_fields.
+  # The accessor and its name stay (ADR 0001, rule 1); only what it holds
+  # changes, from nothing to the strings. API::Docker::Type::PluginInterfaceType
+  # stays too, a public class nothing in the model references any more.
+  - class:   Plugin.Config.Interface
+    field:   Types
+    from:    Plugin.Config.Interface.Types
+    replace: true

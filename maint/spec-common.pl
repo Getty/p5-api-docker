@@ -122,11 +122,26 @@ sub apply_overlay {
       or die "spec-common: overlay field $f->{from} not in $overlay->{source}\n";
     my $target = _overlay_schema_at($defs, $f->{class})
       or die "spec-common: overlay class $f->{class} not in $spec->{path}\n";
-    die "spec-common: overlay would replace $f->{class}.$f->{field}\n"
-      if $target->{properties}{ $f->{field} };
+    # A graft adds a field the base does not have, and taking one over that
+    # it does have is refused -- that is a typo or a field somebody already
+    # grafted, never something to do silently. `replace: true` is the one way
+    # past it, and it has to name a field the base really has: it is for a
+    # base declaration a newer spec corrects (karr k118), not for adding one.
+    # A replaced field keeps its place and its `since` -- it is as old as the
+    # base says, only what it is declared as has changed.
+    my $exists = $target->{properties}{ $f->{field} };
+    if ($f->{replace}) {
+      die "spec-common: overlay replaces $f->{class}.$f->{field}, which $spec->{path} lacks\n"
+        unless $exists;
+    }
+    else {
+      die "spec-common: overlay would replace $f->{class}.$f->{field}\n" if $exists;
+    }
     $target->{properties}{ $f->{field} } = $prop;
-    push @{ $spec->{order}{ $f->{class} } }, $f->{field};
-    $since{ $f->{class} }{ $f->{field} } = $overlay->{since};
+    unless ($f->{replace}) {
+      push @{ $spec->{order}{ $f->{class} } }, $f->{field};
+      $since{ $f->{class} }{ $f->{field} } = $overlay->{since};
+    }
     # An inline object inside the grafted field brings its own field order,
     # keyed by path, renamed from where the source has it to where it lands.
     my $from_path = $f->{from};
@@ -137,6 +152,7 @@ sub apply_overlay {
       $spec->{order}{$dest} = $src->{order}{$path};
       # Everything inline below the grafted field is as new as the field.
       $spec->{overlay_source}{$dest} = $overlay->{source};
+      next if $f->{replace};
       $since{$dest}{$_} = $overlay->{since} for @{ $src->{order}{$path} };
     }
     $take->($prop);
