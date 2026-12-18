@@ -111,10 +111,16 @@ sub apply_overlay {
   };
   my %since;
   for my $f (@{ $overlay->{fields} }) {
-    my ($from_def, $from_field) = split /\./, $f->{from}, 2;
-    my $prop = $src->{definitions}{$from_def}{properties}{$from_field}
+    # `from` and `class` are dotted schema paths, so a field can land in an
+    # inline object as well as in a definition: TaskSpec.Resources is the
+    # inline Resources object of TaskSpec, the same path the order scan and
+    # the inline class (TaskSpec::Resources) are keyed by.
+    my ($from_path_of, $from_field) = $f->{from} =~ /\A(.+)\.([^.]+)\z/
+      or die "spec-common: overlay field $f->{from} names no field\n";
+    my $from_schema = _overlay_schema_at($src->{definitions}, $from_path_of);
+    my $prop = $from_schema && $from_schema->{properties}{$from_field}
       or die "spec-common: overlay field $f->{from} not in $overlay->{source}\n";
-    my $target = $defs->{ $f->{class} }
+    my $target = _overlay_schema_at($defs, $f->{class})
       or die "spec-common: overlay class $f->{class} not in $spec->{path}\n";
     die "spec-common: overlay would replace $f->{class}.$f->{field}\n"
       if $target->{properties}{ $f->{field} };
@@ -147,6 +153,21 @@ sub apply_overlay {
   }
   $spec->{overlay_since} = \%since;
   return $spec;
+}
+
+# The schema at a dotted path, followed through `properties` only: a
+# definition name, then one inline object per further segment. Anything else
+# -- an allOf part, an array's items, a $ref -- is not something the overlay
+# grafts into, and answering undef for it makes the caller stop.
+sub _overlay_schema_at {
+  my ($defs, $path) = @_;
+  my ($name, @rest) = split /\./, $path;
+  my $schema = $defs->{$name};
+  for my $part (@rest) {
+    return undef unless ref $schema eq 'HASH' && ref $schema->{properties} eq 'HASH';
+    $schema = $schema->{properties}{$part};
+  }
+  return ref $schema eq 'HASH' && ($schema->{properties} || !@rest) ? $schema : undef;
 }
 
 # The property names of one schema path, in the order the swagger writes

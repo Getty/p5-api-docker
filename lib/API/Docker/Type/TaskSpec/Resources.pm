@@ -29,4 +29,25 @@ Define resources reservation. See L<API::Docker::Type::ResourceObject>.
 
 =cut
 
+docker memory_swappiness => Int, since => '1.55';
+
+=attr memory_swappiness
+
+Tune the service's containers' memory swappiness (0 to 100). If not
+specified, defaults to the containers' OS' default, generally 60, or
+whatever value was predefined in the image. Set to -1 to unset a previously
+set value.
+
+=cut
+
+docker swap_bytes => Int, since => '1.55';
+
+=attr swap_bytes
+
+Amount of swap in bytes - can only be used together with a memory limit. If
+not specified, the default behaviour is to grant a swap space twice as big
+as the memory limit. Set to -1 to enable unlimited swap.
+
+=cut
+
 1;

@@ -2,6 +2,19 @@ Revision history for API-Docker
 
 {{$NEXT}}
 
+  - `API::Docker::Type::TaskSpec::Resources` carries a typed
+    `memory_swappiness` and `swap_bytes`, grafted from v1.55 through
+    `maint/spec-overlay.yaml` -- so a task's `$task->spec->resources` and a
+    service's `$svc->spec->task_template->resources` have them. Measured on
+    Docker Engine 29.8.0 (API 1.56), single-node swarm, a service created
+    with --memory-swap 128m --memory-swappiness 10: GET /tasks and
+    GET /services/{id} answer `"SwapBytes":134217728` and
+    `"MemorySwappiness":10`, plain integers beside Limits and Reservations,
+    and /v1.51/tasks answers the same body. Podman 5.8.4 has no swarm and
+    was not measured.
+    The overlay can now graft a field into an inline object, named by its
+    dotted path (`class: TaskSpec.Resources`).
+
   - `API::Docker::Type::ContainerStatsResponse` carries a typed `os_type`,
     grafted from v1.55 through `maint/spec-overlay.yaml`. Measured on
     Docker Engine 29.8.0 (API 1.56): a one-shot stats sample of a running

@@ -50,3 +50,17 @@ fields:
   - class:  ContainerStatsResponse
     field:  os_type
     from:   ContainerStatsResponse.os_type
+
+  # TaskSpec.Resources.MemorySwappiness and .SwapBytes are absent from v1.51
+  # and present in v1.55. They land in the inline Resources object of
+  # TaskSpec (class TaskSpec::Resources), as siblings of Limits and
+  # Reservations -- `class` is a dotted path into the inline object. Plain
+  # integers, x-nullable and x-omitempty, so absent when a service sets
+  # neither; no class comes along.
+  - class:  TaskSpec.Resources
+    field:  MemorySwappiness
+    from:   TaskSpec.Resources.MemorySwappiness
+
+  - class:  TaskSpec.Resources
+    field:  SwapBytes
+    from:   TaskSpec.Resources.SwapBytes
