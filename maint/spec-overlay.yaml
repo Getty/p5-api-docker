@@ -70,6 +70,17 @@ fields:
     field:  SwapBytes
     from:   TaskSpec.Resources.SwapBytes
 
+  # SystemInfo.NRI describes the Node Resource Interface, new in v1.55 (the
+  # NRIInfo class comes along: Info, "label"/"value" pairs). The swagger
+  # says it is present only when NRI is enabled. Measured 2026-12-19 on
+  # Docker Engine 29.8.0 (API 1.56) with "nri-opts": {"enable": true} in
+  # daemon.json: GET /info answers {"Info":[["plugin-path",...],
+  # ["plugin-config-path",...]]} under /v1.53 and later; /v1.52, /v1.51 and
+  # /v1.41 answer without the key. Podman 5.8.4 (API 1.44) sends no NRI.
+  - class:  SystemInfo
+    field:  NRI
+    from:   SystemInfo.NRI
+
   # Plugin.Config.Interface.Types is the one entry that REPLACES a base field
   # rather than adding one (karr k118). v1.51 declares its items as
   # PluginInterfaceType objects {Prefix, Capability, Version}; v1.55 declares

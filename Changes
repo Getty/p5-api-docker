@@ -2,6 +2,16 @@ Revision history for API-Docker
 
 {{$NEXT}}
 
+  - `API::Docker::Type::SystemInfo` carries a typed `nri`
+    (`API::Docker::Type::NRIInfo`, whose `info` holds the "label" / "value"
+    pairs), grafted from v1.55 through `maint/spec-overlay.yaml`. Measured
+    on Docker Engine 29.8.0 (API 1.56) with NRI enabled in daemon.json:
+    GET /info answers
+    `"NRI":{"Info":[["plugin-path","/usr/libexec/docker/nri-plugins"],["plugin-config-path","/etc/docker/nri/conf.d"]]}`
+    under /v1.53 and later, while /v1.52, /v1.51 and /v1.41 answer without
+    the key -- a client pinned to an `api_version` below 1.53 never sees it.
+    Podman 5.8.4 (API 1.44) sends no NRI under any version asked.
+
   - A plugin's `$plugin->config->interface->types` holds the interface
     types the daemon sends, strings such as `docker.volumedriver/1.0`, for
     every plugin from `plugins->list` and `plugins->inspect`. The v1.51

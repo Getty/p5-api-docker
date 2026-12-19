@@ -7,6 +7,7 @@ use API::Docker::Type::ContainerdInfo;
 use API::Docker::Type::DeviceInfo;
 use API::Docker::Type::FirewallInfo;
 use API::Docker::Type::GenericResource;
+use API::Docker::Type::NRIInfo;
 use API::Docker::Type::PluginsInfo;
 use API::Docker::Type::RegistryServiceConfig;
 use API::Docker::Type::Runtime;
@@ -680,6 +681,16 @@ docker containerd => 'ContainerdInfo', since => '1.51';
 
 Information for connecting to the containerd instance that is used by the
 daemon. See L<API::Docker::Type::ContainerdInfo>.
+
+=cut
+
+docker nri => 'NRIInfo', wire => 'NRI', since => '1.55';
+
+=attr nri
+
+Information about the Node Resource Interface (NRI). See
+L<API::Docker::Type::NRIInfo>. Serialised as C<NRI> -- spelled out, because
+deriving it from the Perl name would produce C<Nri>.
 
 =cut
 

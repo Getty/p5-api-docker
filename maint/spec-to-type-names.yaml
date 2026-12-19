@@ -79,6 +79,8 @@ NCPU:                   n_cpu
 NEventsListener:        n_events_listener
 NFd:                    n_fd
 NGoroutines:            n_goroutines
+# NRI is an acronym (Node Resource Interface), not one of the counters above.
+NRI:                    nri
 NanoCPUs:               nano_cpus
 NetworkID:              network_id
 NodeID:                 node_id
