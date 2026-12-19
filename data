@@ -1,0 +1,27 @@
+---
+class: standard
+completed: 2026-12-19T08:45:41Z
+created: 2026-12-19T06:47:35Z
+id: 124
+priority: low
+started: 2026-12-19T08:22:07Z
+status: done
+tags:
+- maint
+- docs
+title: 'maint: the inline-name count ''70'' in spec-to-type-names.yaml and spec-to-type.pl
+  is stale'
+updated: 2026-12-19T08:45:41Z
+---
+
+Found on k117: the header comments of maint/spec-to-type-names.yaml and maint/spec-to-type.pl say 70 entries; HEAD before k117 had 72, after k117 73. A count written down drifts with every entry -- drop the number or derive it. Lane: api-docker-type-writer.
+
+2026-12-19 08:22 Started on branch k123-k124. Pre-check: '70' sits in maint/spec-to-type-names.yaml:9, maint/spec-to-type.pl:36 and :172 (with a '71st'). Queued after k123 (same file, sequential).
+
+2026-12-19 08:33 Step 1: dispatched api-docker-type-writer. Scope decision (mine, not the maintainer's): besides '70' the same sentences carry '568 of 638' and 'a 71st' -- the same count from the other side, equally stale -- so those go too. Comment-only; no Changes entry (not user-visible).
+
+2026-12-19 08:35 Step 2 (change + review): the count is gone from maint/spec-to-type-names.yaml (header) and maint/spec-to-type.pl (header + perl_name comment); the three sentences reworded without any number; main agent tightened one ambiguous 'those' afterwards. No other hit for this count in maint/, spec/README.md, t/, the type-model skill. --verify: 209 compared, 209 identical; perl -c OK; names YAML parses; t/spec_to_type*.t PASS (12 tests). Two other header counts ('sixteen classes written by hand', 'six array element classes') filed as k125, not touched here. Next: commit.
+
+Final (main agent, on HEAD 761d8ea, branch k123-k124, merge-base with main = 2bb943c): prove -lr t/: Files=57 Tests=835 PASS. dzil test: exit 0, Files=59 Tests=828 PASS; skipped in the build (by design, checkout-only): t/dist_source.t, t/spec_to_type.t, t/spec_to_type_blockquote.t, t/release-changes_has_content.t. No live run (API_DOCKER_TEST_HOST unset). Not pushed. Commit: 761d8ea.
+
+2026-12-19 08:45 2026-12-19 Hub: nachgeprüft (prove 57/835 PASS; Blockquote-Test gegen alten Generator rot), per ff auf main, gepusht.
