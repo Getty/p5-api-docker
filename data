@@ -1,0 +1,50 @@
+---
+claimed_at: 2026-12-19T07:24:09Z
+claimed_by: api-docker-type-writer
+class: standard
+completed: 2026-12-19T06:46:44Z
+created: 2026-11-17T21:02:28Z
+id: 117
+priority: low
+started: 2026-12-12T21:43:59Z
+status: done
+tags:
+- type-model
+- spec
+title: Graft further v1.55 fields onto the model via the overlay when a caller needs
+  them
+updated: 2026-12-19T07:24:09Z
+---
+
+Follow-up to k112. Per ADR 0001 (rule 2 + 5) new fields are added additively, and only once something needs them. maint/spec-overlay.yaml is the mechanism (k112, 84506ef). The 8 NEW FIELDs of `perl maint/spec-drift-check.pl --from spec/v1.51.yaml --to spec/v1.55.yaml`:
+
+- ContainerSummary.Health -- the most useful one: container health in `containers->list` without an inspect per container
+- ContainerInspectResponse.Storage
+- ContainerStatsResponse.os_type
+- SystemInfo.NRI
+- TaskSpec::Resources.MemorySwappiness, .SwapBytes
+- ImageInspect.Identity, ImageManifestSummary::ImageData.Identity -- stay OUT: they pull in the signature/attestation cluster (decided on k112, recorded in maint/spec-overlay.yaml)
+
+Each graft: an overlay entry, the new nested classes it needs, a fixture captured from a live engine (name engine + version), and a Changes entry. Until then every one of these is reachable in unknown_fields (measured k110). Lane: api-docker-type-writer.
+
+2026-12-17 02:49 Health grafted (overlay + ContainerSummary::Health), fixture containers_list_health.json from Docker 29.8.0 (API 1.56), t/container_health.t; other fields remain open
+
+2026-12-17 02:51 Step 1 (ContainerSummary.Health graft) committed as 47f686e. Open: Storage, os_type, NRI, MemorySwappiness, SwapBytes (Identity stays out).
+
+2026-12-17 03:54 Schritt 2 (ContainerInspectResponse.Storage) als 23b2054 + Changes-Korrektur committed; offen: os_type, NRI, MemorySwappiness, SwapBytes
+
+2026-12-17 04:01 Step 3 (ContainerStatsResponse.os_type) committed as 1d54561. Still open: NRI, MemorySwappiness, SwapBytes.
+
+2026-12-17 04:02 Schritt 4 (SystemInfo.NRI) NICHT gemessen: GET /info liefert auf Docker 29.8.0 (API 1.56) und Podman keinen NRI-Key (NRI ist dort nicht aktiviert; Aktivierung braucht daemon.json-Aenderung + Restart, nicht erlaubt). Keine Fixture geraten. Offen: NRI (braucht Engine mit aktiviertem NRI), TaskSpec::Resources.MemorySwappiness + .SwapBytes (nur mit Swarm-Tasks messbar, kein swarm init). Identity bleibt draussen. Karte bleibt offen.
+
+2026-12-18 04:08 Swarm-Messung (Freigabe Getty 2026-12-18): Docker Engine 29.8.0 (API 1.56), vorher Swarm inactive -> swarm init (loopback), Service aus lokalem debian:trixie (--no-resolve-image) mit --limit-memory 64m --reserve-memory 32m --memory-swap 128m --memory-swappiness 10. GET /tasks (v1.56 und v1.51 identisch) Spec.Resources = {Limits:{MemoryBytes:67108864}, Reservations:{MemoryBytes:33554432}, SwapBytes:134217728, MemorySwappiness:10} -- beide Integer, Geschwister von Limits/Reservations. Danach service rm, swarm leave --force, docker_gwbridge (von init angelegt, 0 Container) entfernt; Swarm inactive, Container/Volumes/Netzwerke identisch zu vorher. NRI bleibt offen (keine daemon.json-Aenderung).
+
+2026-12-18 04:15 Step 5 (TaskSpec::Resources.MemorySwappiness + .SwapBytes) commit-ready, not committed: overlay entries with class as a dotted path (TaskSpec.Resources) -- spec-common.pl apply_overlay now resolves class/from as dotted paths into inline objects; TaskSpec::Resources gains memory_swappiness + swap_bytes (Int, since 1.55), --verify 208/208 identical; fixtures tasks_list.json + service_inspect.json from Docker 29.8.0 (API 1.56) swarm captures, whitespace only; t/task_resources_swap.t; Changes entry. Drift check: 0 in all tiers (with v1.41/v1.44 baselines); v1.51->v1.55 NEW FIELD now only ImageInspect.Identity, ImageManifestSummary::ImageData.Identity, SystemInfo.NRI. prove -lr t/ green (54 files, 801 tests). Still open: NRI. New untracked files need git add.
+
+2026-12-18 04:20 Step 5 committed as a3e6eac (TaskSpec::Resources memory_swappiness, swap_bytes; overlay dotted-path grafts). Card stays open: SystemInfo.NRI unmeasured, Identity out.
+
+2026-12-19 06:42 Step 6 (SystemInfo.NRI) commit-ready, not committed. Measured 2026-12-19 on Docker Engine 29.8.0 (API 1.56), NRI enabled in daemon.json: GET /info answers NRI {Info:[[plugin-path,/usr/libexec/docker/nri-plugins],[plugin-config-path,/etc/docker/nri/conf.d]]} under /v1.53 and later; /v1.52, /v1.51, /v1.41 omit the key (a client pinned below 1.53 never sees it). Podman 5.8.4 (API 1.44): no NRI under any version. Changes: overlay entry SystemInfo.NRI; names map NRI -> nri; new class API::Docker::Type::NRIInfo (info => [[Str]], since 1.55) from --stage; SystemInfo gains nri (wire NRI, since 1.55); fixture t/fixtures/system_info_nri.json (GET /v1.56/info, only Name redacted to docker-host); t/system_info_nri.t red first (SystemInfo->can('nri') failed), now green; Changes entry. --verify: 209 compared, 209 identical, diff empty. Drift check with v1.41/v1.44 baselines: 0 in all seven tiers. v1.51->v1.55 NEW FIELD: only ImageInspect.Identity and ImageManifestSummary::ImageData.Identity (stay out). prove -lr t/: 56 files, 810 tests, PASS (was 55/807: +2 new file, +1 dist_source.t for the new .pm). New untracked: lib/API/Docker/Type/NRIInfo.pm, t/system_info_nri.t, t/fixtures/system_info_nri.json. Also found: (1) the generator renders the swagger's Markdown blockquote '> **Note**' as '> B<Note>: ... >' mid-paragraph -- NRIInfo.info, FirewallInfo, Runtime and SystemInfo (2x) all carry it; a generator fix would change those existing classes, so left alone. (2) The counts '70' in the names-map and generator header comments were stale before this change (72 entries at HEAD, 73 now).
+
+2026-12-19 06:46 Committed 2526795 (SystemInfo: add the typed NRI field grafted from v1.55). Measured on the candidate: prove -lr t/ Files=56 Tests=810 PASS; spec-to-type.pl --verify 209 compared, 209 identical; drift v1.51 to v1.55 NEW FIELD only the two identity fields left.
+
+2026-12-19 07:24 Final check on branch work/k117-k122 (2526795, 140e295, 333dad9, 2bb943c over local main 5754a8a, not pushed): prove -lr t/ Files=56 Tests=830 PASS; dzil test Files=58 Tests=828 PASS (skipped by design in the built dist: t/dist_source.t, t/spec_to_type.t, t/release-changes_has_content.t).
