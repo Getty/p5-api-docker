@@ -5,8 +5,8 @@
 #
 # The generator derives a Perl name from a wire name mechanically -- insert an
 # underscore before each capital that follows a lower-case letter or digit,
-# lower-case the lot -- and that is right for the 568 of 638 field names that
-# have no run of capitals in them. For the 70 listed here it is not, and the
+# lower-case the lot -- and that is right for every field name that has no
+# run of capitals in it. For the ones listed here it is not, and the
 # usual guard does not catch it: the round-trip test (derive back, compare)
 # passes for `DeviceIDs -> device_i_ds` and `BlkioDeviceReadIOps ->
 # blkio_device_read_i_ops`, which are both nonsense a reader would have to

@@ -33,10 +33,9 @@
 # What the generator cannot derive lives in files beside it, never as a
 # heuristic in here:
 #
-#   maint/spec-to-type-names.yaml       the Perl name for each of the 70
-#                                       field names carrying a run of
-#                                       capitals. An unlisted one stops
-#                                       the run.
+#   maint/spec-to-type-names.yaml       the Perl name for each field name
+#                                       carrying a run of capitals. An
+#                                       unlisted one stops the run.
 #   maint/spec-drift-exceptions.yaml    inline_class_names -- the six array
 #                                       element classes whose name had to be
 #                                       made singular. The same file the
@@ -168,8 +167,9 @@ my %PROSE;
 
 # The mechanical half: an underscore before every capital that follows a
 # lower-case letter or a digit, anything that is not a word character to an
-# underscore, the lot lower-cased. Right for 568 of the 638 names in v1.51;
-# the other 70 are in the map and a 71st stops the run.
+# underscore, the lot lower-cased. Right for every name without a run of
+# capitals; the names with one are in the map, and one missing from it stops
+# the run.
 sub perl_name {
   my ($wire, $where) = @_;
   if ($wire =~ /[A-Z]{2}/) {
