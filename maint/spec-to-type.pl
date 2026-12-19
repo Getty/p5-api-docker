@@ -54,6 +54,7 @@ use v5.10;
 use FindBin;
 use Cwd qw( abs_path );
 use File::Basename qw( dirname );
+use File::Find qw( find );
 use File::Path qw( make_path );
 use File::Spec;
 use Getopt::Long qw( GetOptions );
@@ -987,6 +988,25 @@ if ($opt->{verify}) {
   # The acceptance test. Every class that exists in both trees is diffed;
   # a class lib/ does not have yet is nothing to compare against and is
   # counted, not diffed.
+  #
+  # A class that was not rendered has nothing to diff, and is a failure
+  # rather than a gap in the count: one the generator refused (it needs an
+  # abstract or a class name), and one lib/ ships that the model no longer
+  # calls for. Left out, either kind made "every class identical" true of a
+  # run that never looked at it (karr k120). A class --only excludes is not
+  # part of the run and is not counted.
+  my %rendered = map { $_ => 1 } @written;
+  my %unrendered = map { $_ => 1 } @needs_abstract, @needs_class_name;
+  my $type_dir = File::Spec->catdir($opt->{lib}, split /::/, $PREFIX);
+  find({ no_chdir => 1, wanted => sub {
+    return unless -f $_ && /\.pm\z/;
+    (my $class = File::Spec->abs2rel($_, $opt->{lib})) =~ s{\.pm\z}{};
+    $class = join '::', File::Spec->splitdir($class);
+    return if $only && $class !~ $only;
+    $unrendered{$class} = 1 unless $rendered{$class};
+  } }, $type_dir) if -d $type_dir;
+  my @unrendered = sort keys %unrendered;
+
   my ($compared, $differ, $absent) = (0, 0, 0);
   my @failed;
   print "\n--- DIFF against $opt->{lib} ---\n";
@@ -1002,9 +1022,14 @@ if ($opt->{verify}) {
     push @failed, $class;
   }
   printf("%d class(es) compared, %d identical, %d different, "
-    . "%d not in lib/ yet\n", $compared, $compared - $differ, $differ, $absent);
-  print "the diff is empty\n" unless $differ;
+    . "%d not rendered, %d not in lib/ yet\n",
+    $compared, $compared - $differ, $differ, scalar @unrendered, $absent);
+  print "the diff is empty\n" unless $differ || @unrendered;
   printf("  %s\n", $_) for @failed;
-  exit($differ ? 1 : 0);
+  if (@unrendered) {
+    print "not rendered, so not compared:\n";
+    printf("  %s\n", $_) for @unrendered;
+  }
+  exit($differ || @unrendered ? 1 : 0);
 }
 exit(@needs_abstract || @needs_class_name ? 1 : 0);

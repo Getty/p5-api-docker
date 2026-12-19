@@ -2,6 +2,13 @@ Revision history for API-Docker
 
 {{$NEXT}}
 
+  - `maint/spec-to-type.pl --verify` fails on a class it did not render:
+    one it refused for want of an abstract or a class name, and one lib/
+    ships that the spec no longer calls for. The count line says how many
+    were not rendered and the report names them; a class `--only` excludes
+    is not counted. On the current tree all 209 classes are compared and
+    identical.
+
   - `API::Docker::Type::SystemInfo` carries a typed `nri`
     (`API::Docker::Type::NRIInfo`, whose `info` holds the "label" / "value"
     pairs), grafted from v1.55 through `maint/spec-overlay.yaml`. Measured
