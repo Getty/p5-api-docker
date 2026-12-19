@@ -1,0 +1,28 @@
+---
+claimed_at: 2026-12-19T07:24:14Z
+claimed_by: api-docker-release-manager
+class: standard
+completed: 2026-12-19T07:00:39Z
+created: 2026-12-18T04:31:05Z
+id: 120
+priority: medium
+started: 2026-12-19T06:47:26Z
+status: done
+tags:
+- type-model
+- maint
+title: spec-to-type.pl --verify silently skips a class that fails to render
+updated: 2026-12-19T07:24:14Z
+---
+
+Found on k118 by api-docker-type-writer: while PluginInterfaceType had no derivable abstract, --verify reported '207 class(es) compared' instead of failing -- a class that fails to render (e.g. missing abstract) drops out of the comparison silently, so t/spec_to_type.t could pass with that class never checked. Expected: a render failure is a reported difference / non-zero exit. Lane: api-docker-type-writer.
+
+2026-12-19 06:49 Red first: two new subtests in t/spec_to_type.t. (1) --verify with an empty --prose file and --only PluginInterfaceType: claims exit != 0, count line '0 compared ... 1 not rendered', class named after the DIFF header, no 'the diff is empty'. Today: NEEDS AN ABSTRACT lists it, then '0 class(es) compared, 0 identical, 0 different, 0 not in lib/ yet / the diff is empty', exit 0. (2) --verify against a stand-in --lib holding HealthConfig.pm plus NoSuchDefinition.pm (no swagger definition): claims exit != 0 and '1 compared, 1 identical, 0 different, 1 not rendered'. Today: '1 class(es) compared ... the diff is empty', exit 0. Cause confirmed: the verify branch iterates only @written and exits on $differ alone; the final exit on @needs_* is unreachable in verify mode.
+
+2026-12-19 06:50 Fix in the --verify branch of maint/spec-to-type.pl: the classes refused for a missing abstract or class name, plus every .pm under the --lib Type/ tree that --only admits and that was not rendered, are collected as 'not rendered'. The count line gains '%d not rendered', the report lists them under 'not rendered, so not compared:', 'the diff is empty' is printed only when nothing differs and nothing is unrendered, and the exit is non-zero on either. --stage is untouched. Both new subtests green. Real-tree --verify: '209 class(es) compared, 209 identical, 0 different, 0 not rendered, 0 not in lib/ yet / the diff is empty', exit 0; the staged output is byte-identical to the run before the fix (diff -r). Changes entry added under {{$NEXT}}, following the precedent of the earlier generator fix that carried one.
+
+2026-12-19 06:56 Ready for review, uncommitted in worktree k117-k122: maint/spec-to-type.pl (--verify counts and names unrendered classes, exits non-zero on them), t/spec_to_type.t (two new subtests, red before the fix, green after), Changes (entry under {{$NEXT}}). prove -lv t/spec_to_type.t: 7/7 ok. prove -lr t/: Files=56, Tests=812, PASS (baseline 810; +2 new subtests), no file skipped. Real-tree --verify: 209 compared, 209 identical, 0 different, 0 not rendered, exit 0.
+
+2026-12-19 07:00 Committed as 140e295. Measured on the candidate: prove -lr t/ 56 files / 812 tests PASS; spec-to-type.pl --verify 209 compared, 209 identical, 0 different, 0 not rendered, 0 not in lib/ yet, exit 0.
+
+2026-12-19 07:24 Final check on branch work/k117-k122 (2526795, 140e295, 333dad9, 2bb943c over local main 5754a8a, not pushed): prove -lr t/ Files=56 Tests=830 PASS; dzil test Files=58 Tests=828 PASS (skipped by design in the built dist: t/dist_source.t, t/spec_to_type.t, t/release-changes_has_content.t).
