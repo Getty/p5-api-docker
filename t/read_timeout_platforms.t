@@ -21,7 +21,9 @@ use warnings;
 # The setsockopt failure is played by a CORE::GLOBAL override, installed
 # before API::Docker is compiled so that its setsockopt call is the one
 # overridden; it refuses SO_RCVTIMEO with $REFUSE and passes every other call
-# through. Haiku is played with $^O and a socket whose expiry says ETIMEDOUT --
+# through. $SELECT_READ_TIMEOUT is forced to 0 wherever $REFUSE is set, so the
+# setsockopt path is the one played even on a system that waits by select.
+# Haiku is played with $^O and a socket whose expiry says ETIMEDOUT --
 # the report does not name the errno, and any errno but EAGAIN gives the
 # result it shows.
 
@@ -125,6 +127,9 @@ for my $case (
   my ($errno, $name) = @$case;
 
   subtest $name => sub {
+    # The setsockopt path itself, whatever system this runs on: where the
+    # transport waits with select instead (Windows) there is no option to refuse.
+    local $API::Docker::Role::HTTP::SELECT_READ_TIMEOUT = 0;
     local $REFUSE = $errno;
     my ($ours, $theirs) = pair();
 
@@ -139,6 +144,7 @@ for my $case (
 
 subtest 'a socket that refuses the option, end to end through _request' => sub {
   local $REFUSE = ENOPROTOOPT;
+  local $API::Docker::Role::HTTP::SELECT_READ_TIMEOUT = 0;
 
   # Content-Length promises 40 bytes, 14 arrive, and the peer stays open and
   # silent. The socket _request opens is the one that refused the option, so
@@ -166,6 +172,7 @@ subtest 'any other refusal still croaks' => sub {
   # covered by waiting with select. Anything else -- here a handle that is
   # not a socket -- is still refused, with the reason.
   local $REFUSE = ENOTSOCK;
+  local $API::Docker::Role::HTTP::SELECT_READ_TIMEOUT = 0;
   my ($ours, $theirs) = pair();
   my $reason = do { local $! = ENOTSOCK; "$!" };
   eval { $client->_apply_read_timeout($ours, 0.2) };
