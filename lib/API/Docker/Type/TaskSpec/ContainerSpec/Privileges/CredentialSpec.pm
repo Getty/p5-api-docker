@@ -19,7 +19,7 @@ Load credential spec from a Swarm Config with the given ID. The specified
 config must also be present in the Configs field with the Runtime property
 set.
 
-> B<Note>: C<CredentialSpec.File>, C<CredentialSpec.Registry>, > and
+B<Note>: C<CredentialSpec.File>, C<CredentialSpec.Registry>, and
 C<CredentialSpec.Config> are mutually exclusive.
 
 =cut
@@ -35,7 +35,7 @@ directory, which defaults to C<C:\ProgramData\Docker\> on Windows.
 For example, specifying C<spec.json> loads
 C<C:\ProgramData\Docker\CredentialSpecs\spec.json>.
 
-> B<Note>: C<CredentialSpec.File>, C<CredentialSpec.Registry>, > and
+B<Note>: C<CredentialSpec.File>, C<CredentialSpec.Registry>, and
 C<CredentialSpec.Config> are mutually exclusive.
 
 =cut
@@ -50,7 +50,7 @@ registry value must be located in:
 C<HKLM\SOFTWARE\Microsoft\Windows
 NT\CurrentVersion\Virtualization\Containers\CredentialSpecs>
 
-> B<Note>: C<CredentialSpec.File>, C<CredentialSpec.Registry>, > and
+B<Note>: C<CredentialSpec.File>, C<CredentialSpec.Registry>, and
 C<CredentialSpec.Config> are mutually exclusive.
 
 =cut

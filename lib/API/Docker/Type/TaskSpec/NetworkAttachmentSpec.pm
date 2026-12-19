@@ -9,10 +9,10 @@ use namespace::clean;
 Generated from the inline C<NetworkAttachmentSpec> schema of the C<TaskSpec>
 definition in C<spec/v1.51.yaml>.
 
-> B<Note>: ContainerSpec, NetworkAttachmentSpec, and PluginSpec are >
-mutually exclusive. PluginSpec is only used when the Runtime field > is set
-to C<plugin>. NetworkAttachmentSpec is used when the Runtime > field is set
-to C<attachment>.
+B<Note>: ContainerSpec, NetworkAttachmentSpec, and PluginSpec are mutually
+exclusive. PluginSpec is only used when the Runtime field is set to
+C<plugin>. NetworkAttachmentSpec is used when the Runtime field is set to
+C<attachment>.
 
 =cut
 

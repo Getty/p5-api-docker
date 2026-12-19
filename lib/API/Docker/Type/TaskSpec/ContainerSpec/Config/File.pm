@@ -9,7 +9,7 @@ use namespace::clean;
 Generated from the inline C<File> schema of
 C<TaskSpec.ContainerSpec.Configs> in C<spec/v1.51.yaml>.
 
-> B<Note>: C<Configs.File> and C<Configs.Runtime> are mutually exclusive.
+B<Note>: C<Configs.File> and C<Configs.Runtime> are mutually exclusive.
 
 =cut
 

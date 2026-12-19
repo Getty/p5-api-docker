@@ -42,7 +42,7 @@ docker email => Str, wire => 'email';
 
 Email is an optional value associated with the username.
 
-> B<Deprecated>: This field is deprecated since docker 1.11 (API v1.23) and
+B<Deprecated>: This field is deprecated since docker 1.11 (API v1.23) and
 will be removed in a future release. Serialised as C<email> -- spelled out,
 because deriving it from the Perl name would produce C<Email>.
 

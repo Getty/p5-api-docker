@@ -19,8 +19,8 @@ docker file => 'TaskSpec::ContainerSpec::Config::File';
 
 File represents a specific target that is backed by a file.
 
-> B<Note>: C<Configs.File> and C<Configs.Runtime> are mutually exclusive.
-See L<API::Docker::Type::TaskSpec::ContainerSpec::Config::File>.
+B<Note>: C<Configs.File> and C<Configs.Runtime> are mutually exclusive. See
+L<API::Docker::Type::TaskSpec::ContainerSpec::Config::File>.
 
 =cut
 
@@ -31,7 +31,7 @@ docker runtime => Any;
 Runtime represents a target that is not mounted into the container but is
 used by the task
 
-> B<Note>: C<Configs.File> and C<Configs.Runtime> are mutually > exclusive.
+B<Note>: C<Configs.File> and C<Configs.Runtime> are mutually exclusive.
 
 =cut
 

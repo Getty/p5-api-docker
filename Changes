@@ -2,6 +2,13 @@ Revision history for API-Docker
 
 {{$NEXT}}
 
+  - The POD of the generated `API::Docker::Type::*` classes renders the
+    swagger's "Note", "Deprecated" and "Warning" asides as a paragraph of
+    their own, starting with the bold label, instead of running them into
+    the text with stray `>` quote markers. Twenty classes change, among
+    them `SystemInfo`, `NetworkSettings`, `ImageInspect` and `TaskSpec`;
+    their prose is otherwise as it was.
+
   - `maint/spec-to-type.pl --verify` fails on a class it did not render:
     one it refused for want of an abstract or a class name, and one lib/
     ships that the spec no longer calls for. The count line says how many

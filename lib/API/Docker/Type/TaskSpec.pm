@@ -24,10 +24,10 @@ docker plugin_spec => 'TaskSpec::PluginSpec';
 
 Plugin spec for the service. *(Experimental release only.)*
 
-> B<Note>: ContainerSpec, NetworkAttachmentSpec, and PluginSpec are >
-mutually exclusive. PluginSpec is only used when the Runtime field > is set
-to C<plugin>. NetworkAttachmentSpec is used when the Runtime > field is set
-to C<attachment>. See L<API::Docker::Type::TaskSpec::PluginSpec>.
+B<Note>: ContainerSpec, NetworkAttachmentSpec, and PluginSpec are mutually
+exclusive. PluginSpec is only used when the Runtime field is set to
+C<plugin>. NetworkAttachmentSpec is used when the Runtime field is set to
+C<attachment>. See L<API::Docker::Type::TaskSpec::PluginSpec>.
 
 =cut
 
@@ -37,10 +37,10 @@ docker container_spec => 'TaskSpec::ContainerSpec';
 
 Container spec for the service.
 
-> B<Note>: ContainerSpec, NetworkAttachmentSpec, and PluginSpec are >
-mutually exclusive. PluginSpec is only used when the Runtime field > is set
-to C<plugin>. NetworkAttachmentSpec is used when the Runtime > field is set
-to C<attachment>. See L<API::Docker::Type::TaskSpec::ContainerSpec>.
+B<Note>: ContainerSpec, NetworkAttachmentSpec, and PluginSpec are mutually
+exclusive. PluginSpec is only used when the Runtime field is set to
+C<plugin>. NetworkAttachmentSpec is used when the Runtime field is set to
+C<attachment>. See L<API::Docker::Type::TaskSpec::ContainerSpec>.
 
 =cut
 
@@ -51,10 +51,10 @@ docker network_attachment_spec => 'TaskSpec::NetworkAttachmentSpec';
 Read-only spec type for non-swarm containers attached to swarm overlay
 networks.
 
-> B<Note>: ContainerSpec, NetworkAttachmentSpec, and PluginSpec are >
-mutually exclusive. PluginSpec is only used when the Runtime field > is set
-to C<plugin>. NetworkAttachmentSpec is used when the Runtime > field is set
-to C<attachment>. See L<API::Docker::Type::TaskSpec::NetworkAttachmentSpec>.
+B<Note>: ContainerSpec, NetworkAttachmentSpec, and PluginSpec are mutually
+exclusive. PluginSpec is only used when the Runtime field is set to
+C<plugin>. NetworkAttachmentSpec is used when the Runtime field is set to
+C<attachment>. See L<API::Docker::Type::TaskSpec::NetworkAttachmentSpec>.
 
 =cut
 

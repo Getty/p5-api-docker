@@ -269,6 +269,7 @@ sub md_to_pod {
   my @lines = split /\n/, $text, -1;
   my (@blocks, @para, @list, @verbatim);
   my $in_fence = 0;
+  my $in_quote = 0;
 
   my $flush_para = sub {
     return unless @para;
@@ -299,7 +300,18 @@ sub md_to_pod {
       next;
     }
     if ($in_fence) { push @verbatim, $line; next }
-    if ($line =~ /\A\s*\z/) { $flush_para->(); $flush_list->(); next }
+    # A Markdown blockquote -- the swagger's "> **Note**:" and
+    # "> **Deprecated**:" asides. POD has no quote, so the markers go and the
+    # quote becomes a paragraph of its own: its first line breaks off any
+    # prose above it, and every line up to the next blank one continues it.
+    # Only a > that opens a line is a marker; one inside the text is content.
+    if ($line =~ /\A\s*>\s?(.*)\z/) {
+      my $quoted = $1;
+      unless ($in_quote) { $flush_para->(); $flush_list->(); $in_quote = 1 }
+      if ($quoted =~ /\A\s*\z/) { $flush_para->(); next }
+      $line = $quoted;
+    }
+    if ($line =~ /\A\s*\z/) { $flush_para->(); $flush_list->(); $in_quote = 0; next }
     if ($line =~ /\A(\s*)[-*]\s+(.*)\z/) {
       my ($indent, $item) = ($1, $2);
       $flush_para->();

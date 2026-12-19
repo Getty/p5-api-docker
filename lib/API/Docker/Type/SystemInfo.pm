@@ -29,9 +29,9 @@ docker id => Str, wire => 'ID';
 
 Unique identifier of the daemon.
 
-> B<Note>: The format of the ID itself is not part of the API, and > should
-not be considered stable. Serialised as C<ID> -- spelled out, because
-deriving it from the Perl name would produce C<Id>.
+B<Note>: The format of the ID itself is not part of the API, and should not
+be considered stable. Serialised as C<ID> -- spelled out, because deriving
+it from the Perl name would produce C<Id>.
 
 =cut
 
@@ -95,9 +95,9 @@ pairs.
 This information is provided by the storage driver, and formatted in a way
 consistent with the output of C<docker info> on the command line.
 
-> B<Note>: The information returned in this field, including the >
-formatting of values and labels, should not be considered stable, > and may
-change without notice.
+B<Note>: The information returned in this field, including the formatting of
+values and labels, should not be considered stable, and may change without
+notice.
 
 =cut
 
@@ -320,8 +320,8 @@ docker os_version => Str, wire => 'OSVersion';
 
 Version of the host's operating system
 
-> B<Note>: The information returned in this field, including its > very
-existence, and the formatting of values, should not be considered > stable,
+B<Note>: The information returned in this field, including its very
+existence, and the formatting of values, should not be considered stable,
 and may change without notice. Serialised as C<OSVersion> -- spelled out,
 because deriving it from the Perl name would produce C<OsVersion>.
 
@@ -460,11 +460,11 @@ docker labels => [Str];
 
 User-defined labels (key/value metadata) as set on the daemon.
 
-> B<Note>: When part of a Swarm, nodes can both have I<daemon> labels, > set
-through the daemon configuration, and I<node> labels, set from a > manager
-node in the Swarm. Node labels are not included in this > field. Node labels
-can be retrieved using the C</nodes/(id)> endpoint > on a manager node in
-the Swarm.
+B<Note>: When part of a Swarm, nodes can both have I<daemon> labels, set
+through the daemon configuration, and I<node> labels, set from a manager
+node in the Swarm. Node labels are not included in this field. Node labels
+can be retrieved using the C</nodes/(id)> endpoint on a manager node in the
+Swarm.
 
 =cut
 

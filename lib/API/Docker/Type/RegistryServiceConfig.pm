@@ -32,13 +32,12 @@ CIDR syntax.
 Registries can also be marked insecure by hostname. Those registries are
 listed under C<IndexConfigs> and have their C<Secure> field set to C<false>.
 
-> B<Warning>: Using this option can be useful when running a local >
-registry, but introduces security vulnerabilities. This option > should
-therefore ONLY be used for testing purposes. For increased > security, users
-should add their CA to their system's list of trusted > CAs instead of
-enabling this option. Serialised as C<InsecureRegistryCIDRs> -- spelled out,
-because deriving it from the Perl name would produce
-C<InsecureRegistryCidrs>.
+B<Warning>: Using this option can be useful when running a local registry,
+but introduces security vulnerabilities. This option should therefore ONLY
+be used for testing purposes. For increased security, users should add their
+CA to their system's list of trusted CAs instead of enabling this option.
+Serialised as C<InsecureRegistryCIDRs> -- spelled out, because deriving it
+from the Perl name would produce C<InsecureRegistryCidrs>.
 
 =cut
 

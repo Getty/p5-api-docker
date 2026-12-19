@@ -98,9 +98,9 @@ Depending on how the image was created, this field may be empty and is only
 set for images that were built/created locally. This field is empty if the
 image was pulled from an image registry.
 
-> B<Deprecated>: This field is only set when using the deprecated > legacy
-builder. It is included in API responses for informational > purposes, but
-should not be depended on as it will be omitted > once the legacy builder is
+B<Deprecated>: This field is only set when using the deprecated legacy
+builder. It is included in API responses for informational purposes, but
+should not be depended on as it will be omitted once the legacy builder is
 removed.
 
 =cut
@@ -133,9 +133,9 @@ The version of Docker that was used to build the image.
 
 Depending on how the image was created, this field may be empty.
 
-> B<Deprecated>: This field is only set when using the deprecated > legacy
-builder. It is included in API responses for informational > purposes, but
-should not be depended on as it will be omitted > once the legacy builder is
+B<Deprecated>: This field is only set when using the deprecated legacy
+builder. It is included in API responses for informational purposes, but
+should not be depended on as it will be omitted once the legacy builder is
 removed.
 
 =cut

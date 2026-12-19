@@ -26,9 +26,9 @@ docker info => [[Str]], since => '1.51';
 
 Information about the firewall backend, provided as "label" / "value" pairs.
 
-> B<Note>: The information returned in this field, including the >
-formatting of values and labels, should not be considered stable, > and may
-change without notice.
+B<Note>: The information returned in this field, including the formatting of
+values and labels, should not be considered stable, and may change without
+notice.
 
 =cut
 
