@@ -1,0 +1,30 @@
+---
+claimed_at: 2026-12-19T07:24:20Z
+claimed_by: api-docker-release-manager
+class: standard
+completed: 2026-12-19T07:11:08Z
+created: 2026-12-18T04:31:12Z
+id: 121
+priority: low
+started: 2026-12-19T07:01:17Z
+status: done
+tags:
+- tests
+- type-model
+title: 't/type_fixture_passthrough.t: add the k117/k118 captures to its fixture list'
+updated: 2026-12-19T07:24:20Z
+---
+
+t/type_fixture_passthrough.t lists its fixtures by hand and includes none of the captures added in k117/k118 (containers_list_health, container_stats, tasks_list, service_inspect, plugins_list, plugin_inspect, plus the Storage capture). Add them so passthrough/rejected_fields is checked on every real capture. Lane: api-docker-test-writer.
+
+2026-12-19 07:04 Added 9 captures to @CASES (6 k117, plugins x2 k118, network_inspect_status k112 - real capture per commit 84506ef and its test). All round-trip with no lost keys, no rejected/unknown. Only explicit-null drops grew; listed in @EXPECTED_NULL_DROPS with reasons. Health subtest of the old worktree not taken: covered by t/container_health.t. Header updated.
+
+Done: 9 captures added to t/type_fixture_passthrough.t (@CASES, header, null-drop reasons). t/type_fixture_passthrough.t 45 ok; prove -lr t/ 56 files 830 tests PASS. No model defect found. No Changes entry (tests only).
+
+2026-12-19 07:07 Review fix: test name of the null-drop is_deeply made count-free and true ('the known fields ... every one of them does lose its key'). Nothing else changed. t/type_fixture_passthrough.t 45 ok PASS.
+
+Review fix applied (test name only); t/type_fixture_passthrough.t PASS
+
+2026-12-19 07:11 Committed as 333dad9 (t/type_fixture_passthrough.t only). Reviewed candidate: prove -lr t/ Files=56, Tests=830, PASS (812 before). No Changes entry: test-only change.
+
+2026-12-19 07:24 Final check on branch work/k117-k122 (2526795, 140e295, 333dad9, 2bb943c over local main 5754a8a, not pushed): prove -lr t/ Files=56 Tests=830 PASS; dzil test Files=58 Tests=828 PASS (skipped by design in the built dist: t/dist_source.t, t/spec_to_type.t, t/release-changes_has_content.t).
