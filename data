@@ -1,0 +1,29 @@
+---
+class: standard
+completed: 2026-12-19T08:45:25Z
+created: 2026-12-19T06:47:30Z
+id: 123
+priority: low
+started: 2026-12-19T08:21:57Z
+status: done
+tags:
+- type-model
+- maint
+- pod
+title: spec-to-type.pl renders a swagger '> **Note**' block as broken POD
+updated: 2026-12-19T08:45:25Z
+---
+
+Found on k117 by api-docker-type-writer. The generator turns the swagger's markdown note block ('> **Note**: ...') into '> B<Note>: ... >' run into the paragraph, the '>' markers left mid-sentence. Affects the new NRIInfo.info and the existing FirewallInfo, Runtime and SystemInfo (twice). A generator fix changes those existing classes' POD, so it was left out of k117. Expected: the note renders as its own POD paragraph without stray '>'. Lane: api-docker-type-writer.
+
+2026-12-19 08:22 Started on branch k123-k124 (from local main 2bb943c). Pre-check: B<Note> appears in 12 generated classes, not only the four named on the card (also TaskSpec*, PluginsInfo). Dispatching api-docker-type-writer: red generator-level test first, then fix, regenerate.
+
+2026-12-19 08:23 Step 1 (red test): t/spec_to_type_blockquote.t added by api-docker-test-writer. Runs maint/spec-to-type.pl on a tiny temp swagger; 4 subtests (note only, multi-line note, prose+blank+note, prose glued to note). prove -l t/spec_to_type_blockquote.t: FAIL, subtests 2-5 fail on stray '>' and the note not split into its own paragraph. t/spec_to_type.t stays green (7/7). Next: generator fix by api-docker-type-writer.
+
+2026-12-19 08:32 Step 2 (fix + regen): api-docker-type-writer changed md_to_pod in maint/spec-to-type.pl: a line opening with '>' is a quote; marker dropped, quote split off into its own paragraph, continued to the next blank line; a '>' inside text is untouched. Same bug hit the Deprecated and Warning asides, so 20 classes regenerated (the 12 with Note plus AuthConfig, BuildInfo, CreateImageInfo, ImageInspect, NetworkSettings, PushImageInfo, IndexInfo, RegistryServiceConfig); only markers and wrapping changed. Changes entry under NEXT. Review (main agent): spec-to-type.pl --verify: 209 compared, 209 identical, 0 different; spec-drift-check.pl exit 0; prove -lr t/: Files=57 Tests=835 PASS; t/spec_to_type_blockquote.t green. podchecker: 0 new errors vs HEAD (plain podchecker flags =attr everywhere); with =attr mapped to =head2 all 20 files 'pod syntax OK'. Next: commit via api-docker-release-manager.
+
+2026-12-19 08:33 Step 3 (commit): 8d609aa 'spec-to-type.pl: render a Markdown blockquote as its own POD paragraph (k123)' on branch k123-k124, cut by api-docker-release-manager (23 files). Not pushed. Card goes to review after the final full-suite + dzil test run.
+
+Final (main agent, on HEAD 761d8ea, branch k123-k124, merge-base with main = 2bb943c): prove -lr t/: Files=57 Tests=835 PASS. dzil test: exit 0, Files=59 Tests=828 PASS; skipped in the build (by design, checkout-only): t/dist_source.t, t/spec_to_type.t, t/spec_to_type_blockquote.t, t/release-changes_has_content.t. No live run (API_DOCKER_TEST_HOST unset). Not pushed. Commit: 8d609aa.
+
+2026-12-19 08:45 2026-12-19 Hub: nachgeprüft (prove 57/835 PASS; Blockquote-Test gegen alten Generator rot), per ff auf main, gepusht.
