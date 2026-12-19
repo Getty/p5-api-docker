@@ -1,0 +1,40 @@
+---
+claimed_at: 2026-12-18T04:30:45Z
+claimed_by: api-docker-type-writer
+class: standard
+completed: 2026-12-18T04:30:45Z
+created: 2026-11-17T21:02:32Z
+id: 118
+priority: medium
+started: 2026-12-12T21:45:11Z
+status: done
+tags:
+- type-model
+- plugins
+- measure
+title: 'Plugin::Config::Interface.types: v1.51 types it as objects, v1.55 as strings
+  -- measure what the daemon sends'
+updated: 2026-12-19T06:40:14Z
+---
+
+Found while closing k112. `perl maint/spec-drift-check.pl --from spec/v1.51.yaml --to spec/v1.55.yaml` reports a TYPE CHANGE:
+
+  API::Docker::Type::Plugin::Config::Interface :: Types  array<object<PluginInterfaceType>> -> array<str>
+
+v1.51 declares PluginInterfaceType as {Prefix, Capability, Version} (all required); v1.55 declares a string with example "docker.volumedriver/1.0". lib/API/Docker/Type/Plugin/Config/Interface.pm:15 has `docker types => [ 'PluginInterfaceType' ]`.
+
+Suspicion, UNMEASURED: v1.55 corrects the spec, not the wire -- the daemon has always sent strings. Then `->types` is undef on every engine and the value sits in rejected_fields. There is no plugin fixture in t/fixtures/.
+
+Measuring needs a plugin installed on an engine (a write, pulls from a registry) -- only with the maintainer's go-ahead. Read GET /plugins on Docker and Podman first; a machine that already has a plugin installed needs no write.
+
+If confirmed: correcting a wrong type is not a rename, but it changes what an accessor returns -- decide per ADR 0001 (overlay, or a drift exception with WHY). Lanes: api-docker-engine-worker (measure), api-docker-type-writer (model).
+
+2026-12-17 02:43 2026-12-17 re-measured read-only: Docker Engine 29.8.0 (API 1.56) GET /plugins -> [] (200); Podman 5.8.4 GET /plugins -> 404 'Path /plugins is not supported'. No plugin installed, install/pull not authorised -> stays blocked, no model change.
+
+2026-12-18 04:09 Gemessen (Freigabe Getty 2026-12-18): Docker Engine 29.8.0 (API 1.56), vieux/sshfs per plugin install --disable --grant-all-permissions. GET /plugins Config.Interface = {Socket:'sshfs.sock', Types:['docker.volumedriver/1.0']} -- Strings, keine Objekte. Antwort unter /v1.41, /v1.51 und /v1.56 byte-identisch, also korrigiert v1.55 die Spec, nicht den Draht. GET /plugins/vieux/sshfs:latest/json gleiche Form. Danach plugin rm; GET /plugins -> [] (200).
+
+2026-12-18 04:27 type-writer: reproduced on the old model with the 29.8.0 captures (t/fixtures/plugins_list.json, plugin_inspect.json, byte-identical copies): via plugins->list, plugins->inspect (mock harness) and from_data, config->interface->types is undef, rejected_fields={Types}, the strings kept in unknown_fields (round trip lossless); nothing else in the plugin tree is rejected. Decision (mine): overlay replacement, not a drift exception. maint/spec-overlay.yaml takes Plugin.Config.Interface.Types over from v1.55 with new 'replace: true'; apply_overlay still refuses an entry naming an existing field without it, and refuses replace on a field the base lacks; a replaced field keeps its order and since. Why: the type then comes from a spec that the measurement confirms, the generator renders it unchanged, and the checker reports 0 with no suppression -- an ignore_type_mismatch entry would need a second, generator-side type override and would hide the field from the checker for good. PluginInterfaceType kept (ADR 0001 rule 1), now unreferenced, abstract+description in prose yaml. Cost: Interface->new(types => [PluginInterfaceType objs]) now croaks -- in Changes. Regression test t/plugin_interface_types.t fails on HEAD's two classes, passes now. drift-check coverage 0/0/0/0/0/0/0, --verify 208/208 identical, compare v1.51->v1.55 TYPE CHANGE 2->1, prove -lr t/ green (55 files, 807 tests). Also found, not done: (1) spec-to-type --verify silently drops a class that fails to render (NEEDS AN ABSTRACT) from the comparison -- 207 compared, so t/spec_to_type.t can pass with a class unchecked; (2) t/type_fixture_passthrough.t lists its fixtures by hand and has none of the k117/k118 captures; (3) t/plugins.t header still says no daemon here serves /plugins and that its payload is not a capture. Left in-progress, uncommitted.
+
+2026-12-18 04:30 Committed as 5754a8a.
+
+2026-12-19 06:40 2026-12-19 Getty: die Typänderung (Interface->new(types => [Objekte]) bricht ab) geht als Bugfix durch, Entscheidung nach ADR 0001 erteilt.
