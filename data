@@ -1,0 +1,27 @@
+---
+claimed_at: 2026-12-19T07:24:25Z
+claimed_by: api-docker-release-manager
+class: standard
+completed: 2026-12-19T07:19:42Z
+created: 2026-12-18T04:31:18Z
+id: 122
+priority: low
+started: 2026-12-19T07:11:47Z
+status: done
+tags:
+- tests
+- plugins
+title: t/plugins.t header claims no daemon serves /plugins and its payload is not
+  a capture
+updated: 2026-12-19T07:24:25Z
+---
+
+Stale since k118: Docker Engine 29.8.0 (API 1.56) serves GET /plugins, and real captures exist (t/fixtures/plugins_list.json, plugin_inspect.json). Update the header comment, consider using the captures. Lane: api-docker-test-writer.
+
+2026-12-19 07:12 Gelesen: Kopf von t/plugins.t veraltet; Baseline t/plugins.t 26 Tests. Captures: Enabled=false (mit --disable installiert), Config.Env sind PluginEnv-Objekte. Plan: Capture statt $PLUGIN_JSON, Enabled-true-Variante per Flip der dekodierten Capture.
+
+t/plugins.t: Kopf wahr geschrieben (Docker 29.8.0/API 1.56 bedient /plugins, Podman 5.8.4 nicht; FakeTransport weil live kein Plugin installiert ist und die Assertions den Request lesen). GET /plugins und GET /plugins/{name}/json nutzen jetzt die Captures plugins_list.json/plugin_inspect.json; Enabled:true als markierte Ableitung (Flip der dekodierten Capture). Antworten ohne Capture (privileges, pull, upgrade, ...) bleiben Referenz-Beispiele, im Kopf benannt. t/plugins.t 26 Subtests vorher/nachher, 95 -> 101 Einzel-Assertions; prove -lr t/ 56 Dateien, 830 Tests PASS. Kein lib/, kein Changes-Eintrag (reine Teständerung). Ungestaged.
+
+2026-12-19 07:19 Committed as 2bb943c on work/k117-k122. Orchestrator-measured: prove -lr t/ Files=56, Tests=830, PASS; t/plugins.t 26 subtests, assertions 95 -> 101. Only t/plugins.t changed, no Changes entry (test-only).
+
+2026-12-19 07:24 Final check on branch work/k117-k122 (2526795, 140e295, 333dad9, 2bb943c over local main 5754a8a, not pushed): prove -lr t/ Files=56 Tests=830 PASS; dzil test Files=58 Tests=828 PASS (skipped by design in the built dist: t/dist_source.t, t/spec_to_type.t, t/release-changes_has_content.t).
