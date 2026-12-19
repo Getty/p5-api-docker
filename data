@@ -1,0 +1,25 @@
+---
+class: standard
+completed: 2026-12-19T17:31:13Z
+created: 2026-12-19T17:23:37Z
+id: 126
+priority: high
+started: 2026-12-19T17:24:38Z
+status: done
+tags:
+- test
+- windows
+- release
+title: 't/read_timeout_platforms.t fails on Windows: refusal test never reaches setsockopt'
+updated: 2026-12-19T17:31:13Z
+---
+
+Release-blocking for 0.007: t/read_timeout_platforms.t test 4 ("any other refusal still croaks") fails on Strawberry 5.42 (hub remote smoke on machoke, 2026-12-19, with and without recommends). The file is new since 0.006 (k119).
+
+Cause (hub smoke analysis, from code and log): since c6f9727 _select_read_timeout returns 1 on MSWin32 and haiku, so _apply_read_timeout returns early and never calls setsockopt; the $REFUSE override never fires, $@ stays empty. The code is right, the test does not force the setsockopt path. The two subtests before it pass only by accident.
+
+Fix direction: force the setsockopt path in the subtests that use $REFUSE, e.g. local $API::Docker::Role::HTTP::SELECT_READ_TIMEOUT = 0 (see t/read_timeout.t around line 894), for the whole file except the haiku subtest. Check: file green on Linux; the hub reruns machoke after review.
+
+2026-12-19 17:24 Branch k126 from local main 761d8ea. Red reproduced on Linux: copy of the file with $^O = 'MSWin32' set after the module loads fails test 4 ('any other refusal still croaks', $@ empty), as on machoke. Handed to api-docker-test-writer.
+
+Commit 02b4171 on branch k126 (from local main 761d8ea, not merged, not pushed). t/read_timeout_platforms.t only, lib/ unchanged: the four $REFUSE subtests set local $API::Docker::Role::HTTP::SELECT_READ_TIMEOUT = 0; Haiku subtest unchanged. Linux probe (copy with $^O = 'MSWin32' after module loads): before FAIL test 4, after PASS 5/5; with the lines stripped again FAIL test 4. prove -lr t/ PASS (57 files, 835 tests), dzil test PASS (59 files, 828 tests), live paths skipped (no API_DOCKER_TEST_HOST). Next: hub reruns machoke.
