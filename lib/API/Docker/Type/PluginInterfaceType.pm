@@ -1,6 +1,6 @@
 package API::Docker::Type::PluginInterfaceType;
 # ABSTRACT: A plugin interface type in the object form v1.51's swagger declares
-our $VERSION = '0.007';
+our $VERSION = '0.008';
 use API::Docker::Type;
 use namespace::clean;
 

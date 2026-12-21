@@ -1,6 +1,6 @@
 package API::Docker::Type::ImageDeleteResponseItem;
 # ABSTRACT: One entry of the C<200> response to C<DELETE /images/{name}>
-our $VERSION = '0.007';
+our $VERSION = '0.008';
 use API::Docker::Type;
 use namespace::clean;
 

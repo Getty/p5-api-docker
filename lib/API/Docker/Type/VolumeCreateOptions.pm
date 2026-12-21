@@ -1,6 +1,6 @@
 package API::Docker::Type::VolumeCreateOptions;
 # ABSTRACT: Volume configuration
-our $VERSION = '0.007';
+our $VERSION = '0.008';
 use API::Docker::Type;
 use API::Docker::Type::ClusterVolumeSpec;
 use namespace::clean;

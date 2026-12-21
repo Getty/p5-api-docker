@@ -1,6 +1,6 @@
 package API::Docker::Type::ImageID;
 # ABSTRACT: Image ID or Digest
-our $VERSION = '0.007';
+our $VERSION = '0.008';
 use API::Docker::Type;
 use namespace::clean;
 

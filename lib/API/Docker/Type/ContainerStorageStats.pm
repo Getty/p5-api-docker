@@ -1,6 +1,6 @@
 package API::Docker::Type::ContainerStorageStats;
 # ABSTRACT: StorageStats is the disk I/O stats for read/write on Windows
-our $VERSION = '0.007';
+our $VERSION = '0.008';
 use API::Docker::Type;
 use namespace::clean;
 

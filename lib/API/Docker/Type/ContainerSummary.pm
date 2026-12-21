@@ -1,6 +1,6 @@
 package API::Docker::Type::ContainerSummary;
 # ABSTRACT: One entry of the C<200> response to C<GET /containers/json>
-our $VERSION = '0.007';
+our $VERSION = '0.008';
 use API::Docker::Type;
 use API::Docker::Type::ContainerSummary::Health;
 use API::Docker::Type::ContainerSummary::HostConfig;

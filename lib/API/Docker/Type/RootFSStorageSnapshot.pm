@@ -1,6 +1,6 @@
 package API::Docker::Type::RootFSStorageSnapshot;
 # ABSTRACT: Information about a snapshot backend of the container's root filesystem
-our $VERSION = '0.007';
+our $VERSION = '0.008';
 use API::Docker::Type;
 use namespace::clean;
 

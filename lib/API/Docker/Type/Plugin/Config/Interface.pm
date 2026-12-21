@@ -1,6 +1,6 @@
 package API::Docker::Type::Plugin::Config::Interface;
 # ABSTRACT: The interface between Docker and the plugin
-our $VERSION = '0.007';
+our $VERSION = '0.008';
 use API::Docker::Type;
 use namespace::clean;
 

@@ -1,6 +1,6 @@
 package API::Docker::Type::Plugin::Settings;
 # ABSTRACT: Settings that can be modified by users
-our $VERSION = '0.007';
+our $VERSION = '0.008';
 use API::Docker::Type;
 use API::Docker::Type::PluginDevice;
 use API::Docker::Type::PluginMount;

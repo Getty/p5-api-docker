@@ -1,6 +1,6 @@
 package API::Docker::Type::Address;
 # ABSTRACT: An IPv4 or IPv6 IP address
-our $VERSION = '0.007';
+our $VERSION = '0.008';
 use API::Docker::Type;
 use namespace::clean;
 

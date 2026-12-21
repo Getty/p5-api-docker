@@ -1,6 +1,6 @@
 package API::Docker::Role::Type;
 # ABSTRACT: Instance behaviour of a generated API::Docker::Type class
-our $VERSION = '0.007';
+our $VERSION = '0.008';
 use Moo::Role;
 use Carp qw( croak );
 use JSON::MaybeXS ();

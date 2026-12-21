@@ -1,6 +1,6 @@
 package API::Docker::Type::SubnetStatus;
 # ABSTRACT: One value of C<IPAMStatus.Subnets>
-our $VERSION = '0.007';
+our $VERSION = '0.008';
 use API::Docker::Type;
 use namespace::clean;
 

@@ -1,6 +1,6 @@
 package API::Docker::Type::RestartPolicy;
 # ABSTRACT: The behavior to apply when the container exits
-our $VERSION = '0.007';
+our $VERSION = '0.008';
 use API::Docker::Type;
 use namespace::clean;
 

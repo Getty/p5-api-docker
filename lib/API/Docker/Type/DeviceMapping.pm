@@ -1,6 +1,6 @@
 package API::Docker::Type::DeviceMapping;
 # ABSTRACT: A device mapping between the host and container
-our $VERSION = '0.007';
+our $VERSION = '0.008';
 use API::Docker::Type;
 use namespace::clean;
 

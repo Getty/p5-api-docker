@@ -1,6 +1,6 @@
 package API::Docker::Type::TLSInfo;
 # ABSTRACT: Information about the issuer of leaf TLS certificates and the trusted root CA certificate
-our $VERSION = '0.007';
+our $VERSION = '0.008';
 use API::Docker::Type;
 use namespace::clean;
 

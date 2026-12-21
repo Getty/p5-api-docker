@@ -1,5 +1,7 @@
 Revision history for API-Docker
 
+{{$NEXT}}
+
 0.007     2026-12-21 19:48:04Z
 
   - The POD of the generated `API::Docker::Type::*` classes renders the

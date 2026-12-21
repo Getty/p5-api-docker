@@ -1,6 +1,6 @@
 package API::Docker::Type::Storage;
 # ABSTRACT: Information about the storage used by the container
-our $VERSION = '0.007';
+our $VERSION = '0.008';
 use API::Docker::Type;
 use API::Docker::Type::RootFSStorage;
 use namespace::clean;

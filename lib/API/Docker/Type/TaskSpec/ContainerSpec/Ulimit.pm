@@ -1,6 +1,6 @@
 package API::Docker::Type::TaskSpec::ContainerSpec::Ulimit;
 # ABSTRACT: One entry of C<TaskSpec.ContainerSpec.Ulimits>
-our $VERSION = '0.007';
+our $VERSION = '0.008';
 use API::Docker::Type;
 use namespace::clean;
 
