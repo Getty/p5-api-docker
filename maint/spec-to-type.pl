@@ -25,10 +25,10 @@
 #
 #   --verify DIR   Render EVERY class into DIR, including the ones lib/
 #                  already has, and diff DIR against lib/. This is the
-#                  acceptance test: the sixteen classes written by hand are
-#                  the model the generator is measured against, and the diff
-#                  has to be empty. It is a proof, not a refresh -- nothing
-#                  it writes goes anywhere near lib/.
+#                  acceptance test: every class under lib/API/Docker/Type/ is
+#                  measured against what the generator renders for it, and
+#                  the diff has to be empty. It is a proof, not a refresh --
+#                  nothing it writes goes anywhere near lib/.
 #
 # What the generator cannot derive lives in files beside it, never as a
 # heuristic in here:
@@ -36,11 +36,12 @@
 #   maint/spec-to-type-names.yaml       the Perl name for each field name
 #                                       carrying a run of capitals. An
 #                                       unlisted one stops the run.
-#   maint/spec-drift-exceptions.yaml    inline_class_names -- the six array
-#                                       element classes whose name had to be
-#                                       made singular. The same file the
-#                                       drift checker reads; there is no
-#                                       second map.
+#   maint/spec-drift-exceptions.yaml    inline_class_names -- the inline
+#                                       classes whose name the generator
+#                                       cannot derive (an array element made
+#                                       singular, a lower-case property).
+#                                       The same file the drift checker
+#                                       reads; there is no second map.
 #   maint/spec-to-type-prose.yaml       the sentences a human wrote that the
 #                                       swagger does not contain.
 #
