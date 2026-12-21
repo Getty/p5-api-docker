@@ -50,7 +50,7 @@ use FindBin;
 use File::Find;
 use File::Spec;
 use Getopt::Long qw( GetOptions );
-use JSON::PP;
+use JSON::MaybeXS;
 
 # Reading the spec -- parsing it, working out which definitions are classes,
 # what a field's type is, what an inline object's class is called and in what
@@ -471,7 +471,7 @@ sub render_compare_report {
 my $opt    = parse_args();
 my $result = defined $opt->{from} ? run_compare_mode($opt) : run_coverage_mode($opt);
 my $report =
-    $opt->{format} eq 'json' ? JSON::PP->new->canonical->pretty->encode($result)
+    $opt->{format} eq 'json' ? JSON::MaybeXS->new->canonical->pretty->encode($result)
   : $result->{mode} eq 'compare' ? render_compare_report($result)
   :                                render_coverage_report($result, $opt->{verbose});
 

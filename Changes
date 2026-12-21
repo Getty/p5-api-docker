@@ -3,107 +3,31 @@ Revision history for API-Docker
 {{$NEXT}}
 
   - The POD of the generated `API::Docker::Type::*` classes renders the
-    swagger's "Note", "Deprecated" and "Warning" asides as a paragraph of
-    their own, starting with the bold label, instead of running them into
-    the text with stray `>` quote markers. Twenty classes change, among
-    them `SystemInfo`, `NetworkSettings`, `ImageInspect` and `TaskSpec`;
-    their prose is otherwise as it was.
+    swagger's "Note", "Deprecated" and "Warning" asides as paragraphs of
+    their own instead of running them into the text with stray `>` markers.
 
-  - `maint/spec-to-type.pl --verify` fails on a class it did not render:
-    one it refused for want of an abstract or a class name, and one lib/
-    ships that the spec no longer calls for. The count line says how many
-    were not rendered and the report names them; a class `--only` excludes
-    is not counted. On the current tree all 209 classes are compared and
-    identical.
+  - `maint/spec-to-type.pl --verify` fails on a class it did not render,
+    and on a class lib/ ships that the spec no longer calls for.
 
-  - `API::Docker::Type::SystemInfo` carries a typed `nri`
-    (`API::Docker::Type::NRIInfo`, whose `info` holds the "label" / "value"
-    pairs), grafted from v1.55 through `maint/spec-overlay.yaml`. Measured
-    on Docker Engine 29.8.0 (API 1.56) with NRI enabled in daemon.json:
-    GET /info answers
-    `"NRI":{"Info":[["plugin-path","/usr/libexec/docker/nri-plugins"],["plugin-config-path","/etc/docker/nri/conf.d"]]}`
-    under /v1.53 and later, while /v1.52, /v1.51 and /v1.41 answer without
-    the key -- a client pinned to an `api_version` below 1.53 never sees it.
-    Podman 5.8.4 (API 1.44) sends no NRI under any version asked.
+  - New typed fields, grafted from v1.55 through `maint/spec-overlay.yaml`:
+    `SystemInfo->nri`, `TaskSpec::Resources` `memory_swappiness` and
+    `swap_bytes`, `ContainerStatsResponse->os_type`, `containers->list`
+    `health`, `containers->inspect` `storage`. A client pinned to an
+    `api_version` below the field's `since` does not see it.
 
-  - A plugin's `$plugin->config->interface->types` holds the interface
-    types the daemon sends, strings such as `docker.volumedriver/1.0`, for
-    every plugin from `plugins->list` and `plugins->inspect`. The v1.51
-    swagger the model is generated from declares the items as
-    `API::Docker::Type::PluginInterfaceType` objects, v1.55 declares them as
-    strings. Measured on Docker Engine 29.8.0 (API 1.56) with vieux/sshfs
-    installed: GET /plugins and GET /plugins/{name}/json answer
-    `"Types":["docker.volumedriver/1.0"]`, byte-identical under /v1.41,
-    /v1.51 and /v1.56, so v1.55 corrects the spec, not the wire. Podman
-    5.8.4 serves no /plugins (404). A caller building an `Interface` with
-    `PluginInterfaceType` objects in `types` has `new` croak; pass the
-    strings. `API::Docker::Type::PluginInterfaceType` stays as a class,
-    though nothing in the model uses it. `maint/spec-overlay.yaml` takes
-    v1.55's declaration over with the new `replace: true`; an overlay entry
-    naming a field the base already has stops the run without it.
-
-  - `API::Docker::Type::TaskSpec::Resources` carries a typed
-    `memory_swappiness` and `swap_bytes`, grafted from v1.55 through
-    `maint/spec-overlay.yaml` -- so a task's `$task->spec->resources` and a
-    service's `$svc->spec->task_template->resources` have them. Measured on
-    Docker Engine 29.8.0 (API 1.56), single-node swarm, a service created
-    with --memory-swap 128m --memory-swappiness 10: GET /tasks and
-    GET /services/{id} answer `"SwapBytes":134217728` and
-    `"MemorySwappiness":10`, plain integers beside Limits and Reservations,
-    and /v1.51/tasks answers the same body. Podman 5.8.4 has no swarm and
-    was not measured.
-    The overlay can now graft a field into an inline object, named by its
-    dotted path (`class: TaskSpec.Resources`).
-
-  - `API::Docker::Type::ContainerStatsResponse` carries a typed `os_type`,
-    grafted from v1.55 through `maint/spec-overlay.yaml`. Measured on
-    Docker Engine 29.8.0 (API 1.56): a one-shot stats sample of a running
-    Linux container answers os_type `linux`. What a Windows engine answers,
-    and what Podman 5.8.4 answers, was not measured. Before, it was
-    reachable only in `unknown_fields`.
-
-  - `containers->list` entries carry a typed `health`
-    (`API::Docker::Type::ContainerSummary::Health`: `status`,
-    `failing_streak`), grafted from v1.55 through `maint/spec-overlay.yaml`.
-    Measured on Docker Engine 29.8.0 (API 1.56): a container with
-    a healthcheck answers `{"Status":"healthy","FailingStreak":0}` in the
-    list, without an inspect; one without answers `Status` `none`.
-    Podman 5.8.4 was not measured. The spec says the field arrived in
-    v1.52; its `since` says 1.55, the oldest spec checked in that has it.
-    Before, it was reachable only in `unknown_fields`. The overlay loader
-    now carries an inline object's own fields, order and `since` along
-    with a grafted field.
-
-  - `containers->inspect` carries a typed `storage`
-    (`API::Docker::Type::Storage` -> `RootFSStorage` -> `RootFSStorageSnapshot`,
-    so `$c->storage->root_fs->snapshot->name`), grafted from v1.55 through
-    `maint/spec-overlay.yaml`. Measured on Docker Engine 29.8.0 (API 1.56):
-    a created container answers Storage.RootFS.Snapshot.Name
-    `overlayfs`, and the capture carries no GraphDriver key. Podman 5.8.4 was not
-    measured. Before, it was reachable only in `unknown_fields`.
+  - A plugin's `config->interface->types` holds the interface type strings
+    the daemon sends (`docker.volumedriver/1.0`), as v1.55 declares them.
+    Building an `Interface` with `PluginInterfaceType` objects in `types`
+    croaks; pass the strings.
 
   - A response body that is a bare JSON scalar (`null`, `true`, `"text"`)
-    is decoded whichever JSON backend JSON::MaybeXS picks. With a backend
-    that refuses such a text by default -- measured on Cpanel::JSON::XS
-    4.40, whose `decode_json('null')` croaks; 4.42 changed the default --
-    `get` and the other request methods handed back the bytes, the string
-    `null` instead of undef.
+    is decoded with every JSON backend JSON::MaybeXS picks.
 
-  - `read_timeout` holds on Windows too: there a request waits for the
-    socket with `select` before each read, for the time given.
+  - `read_timeout` holds on Windows, on sockets that refuse the
+    receive-timeout option (GNU/Hurd, 32-bit ARM Linux) and on Haiku: there
+    a request waits with `select` before each read.
 
-  - `read_timeout` holds on a socket that does not take the receive-timeout
-    option -- `setsockopt` fails with ENOPROTOOPT on GNU/Hurd and with
-    EINVAL on a 32-bit ARM Linux -- and on Haiku, where a read that runs
-    out of time cannot be told from the end of the response. There a
-    request waits with `select` as on Windows. Before, such a socket
-    refused every request that set a timeout, with "cannot set a read
-    timeout", and on Haiku a response cut short was reported as truncated
-    rather than timed out.
-
-  - The test suite runs on Windows. t/request_write.t checks there that a
-    daemon closing early ends the call with an exception naming the
-    endpoint, and skips the two checks for the daemon's early 413 answer.
+  - The test suite runs on Windows.
 
 0.006     2026-11-18 01:20:29Z
 
