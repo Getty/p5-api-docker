@@ -1,0 +1,17 @@
+---
+class: standard
+completed: 2026-12-21T06:34:29Z
+created: 2026-12-19T08:35:07Z
+id: 125
+priority: low
+started: 2026-12-21T06:34:29Z
+status: done
+tags:
+- maint
+- docs
+title: 'maint/spec-to-type.pl header: check the counts ''sixteen classes written by
+  hand'' and ''six array element classes'''
+updated: 2026-12-21T06:34:29Z
+---
+
+Found on k124 by api-docker-type-writer, not checked: the header of maint/spec-to-type.pl still states two counts -- 'the sixteen classes written by hand are the model the generator is measured against' (--verify now compares every class in lib/API/Docker/Type, all generated) and 'inline_class_names -- the six array element classes' in maint/spec-drift-exceptions.yaml. Same failure mode as k124: a number written down drifts. Check each; drop or rephrase without a number. Lane: api-docker-type-writer.
