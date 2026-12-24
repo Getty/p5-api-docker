@@ -2,7 +2,7 @@
 use strict;
 use warnings;
 use Test::More;
-use JSON::MaybeXS qw( decode_json );
+use JSON::MaybeXS qw( decode_json is_bool );
 use API::Docker;
 
 # What _request hands back, and what it puts on the wire, for the three cases
@@ -71,7 +71,9 @@ subtest 'a body that is a JSON scalar is decoded, not returned as bytes' => sub 
 
   my $true = fake_client('true')->get('/x');
   ok $true, 'true is true';
-  is "$true", '1', 'and is the JSON boolean, which stringifies to 1';
+  # How it stringifies is the JSON backend's business: Cpanel::JSON::XS 3.0217
+  # says "true" where others say 1.
+  ok is_bool($true), 'and is the JSON boolean, not the string';
 
   my $false = fake_client('false')->get('/x');
   ok defined $false, 'false is a value, not an absence';

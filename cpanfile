@@ -10,7 +10,7 @@ requires 'JSON::MaybeXS', '1.004000';   # ::true and ::false
 requires 'Log::Any';
 requires 'MIME::Base64';
 requires 'Module::Runtime';
-requires 'Moo';
+requires 'Moo', '2.002002';   # constructor errors name the caller
 requires 'namespace::clean';
 requires 'overload';
 requires 'Package::Stash';

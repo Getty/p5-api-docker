@@ -162,7 +162,8 @@ subtest 'tls => 1 on a unix:// host croaks' => sub {
   };
   like $err, qr/only meaningful for a tcp:\/\/ host/, 'it says which half is wrong';
   like $err, qr/unix:\/\/\/var\/run\/docker\.sock/, 'and names the host it got';
-  like $err, qr/ at \S+ line \d+/, 'croaked, so the caller\'s line is named';
+  like $err, qr/ at \Q${\ __FILE__}\E line \d+/,
+    'croaked, so the caller\'s line is named';
 };
 
 subtest 'tls_insecure without tls croaks' => sub {

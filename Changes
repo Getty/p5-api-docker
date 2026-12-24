@@ -5,6 +5,10 @@ Revision history for API-Docker
   - JSON::MaybeXS 1.004000 is required, the first with `true` and `false`,
     which serialising a boolean field calls.
 
+  - Moo 2.002002 is required. With an older one an error from the
+    constructor, such as `tls => 1` on a `unix://` host, names a line in
+    Moo's generated code instead of the caller's.
+
   - The test suite skips its Unix socket scenarios where perl has no Unix
     sockets or cannot listen on one (some Strawberry Perl builds).
 
