@@ -1,0 +1,75 @@
+{"action":"archive","agent":"Torsten Raudssus","detail":"archived","task_id":118,"ts":"2026-12-17T02:29:11Z"}
+{"action":"archive","agent":"backlog-117-118","detail":"archived","task_id":117,"ts":"2026-12-17T02:29:17Z"}
+{"action":"move","agent":"Torsten Raudssus","detail":"todo","task_id":117,"ts":"2026-12-17T02:30:29Z"}
+{"action":"move","agent":"Torsten Raudssus","detail":"todo","task_id":118,"ts":"2026-12-17T02:30:35Z"}
+{"action":"edit","agent":"Torsten Raudssus","detail":"todo","task_id":118,"ts":"2026-12-17T02:43:32Z"}
+{"action":"edit","agent":"Torsten Raudssus","detail":"todo","task_id":117,"ts":"2026-12-17T02:49:25Z"}
+{"action":"edit","agent":"Torsten Raudssus","detail":"todo","task_id":117,"ts":"2026-12-17T02:51:35Z"}
+{"action":"edit","agent":"Torsten Raudssus","detail":"todo","task_id":117,"ts":"2026-12-17T03:54:14Z"}
+{"action":"edit","agent":"Torsten Raudssus","detail":"todo","task_id":117,"ts":"2026-12-17T04:01:48Z"}
+{"action":"edit","agent":"Torsten Raudssus","detail":"todo","task_id":117,"ts":"2026-12-17T04:02:45Z"}
+{"action":"edit","agent":"Torsten Raudssus","detail":"todo","task_id":117,"ts":"2026-12-18T04:08:58Z"}
+{"action":"edit","agent":"Torsten Raudssus","detail":"todo","task_id":118,"ts":"2026-12-18T04:09:03Z"}
+{"action":"edit","agent":"Torsten Raudssus","detail":"todo","task_id":118,"ts":"2026-12-18T04:09:09Z"}
+{"action":"move","agent":"api-docker-type-writer","detail":"in-progress","task_id":117,"ts":"2026-12-18T04:09:14Z"}
+{"action":"edit","agent":"api-docker-type-writer","detail":"in-progress","task_id":117,"ts":"2026-12-18T04:15:48Z"}
+{"action":"edit","agent":"api-docker-type-writer","detail":"in-progress","task_id":117,"ts":"2026-12-18T04:20:05Z"}
+{"action":"move","agent":"api-docker-type-writer","detail":"in-progress","task_id":118,"ts":"2026-12-18T04:20:18Z"}
+{"action":"edit","agent":"api-docker-type-writer","detail":"in-progress","task_id":118,"ts":"2026-12-18T04:27:31Z"}
+{"action":"edit","agent":"api-docker-type-writer","detail":"in-progress","task_id":118,"ts":"2026-12-18T04:30:40Z"}
+{"action":"move","agent":"api-docker-type-writer","detail":"done","task_id":118,"ts":"2026-12-18T04:30:45Z"}
+{"action":"create","agent":"Torsten Raudssus","detail":"backlog","task_id":120,"ts":"2026-12-18T04:31:05Z"}
+{"action":"create","agent":"Torsten Raudssus","detail":"backlog","task_id":121,"ts":"2026-12-18T04:31:12Z"}
+{"action":"create","agent":"Torsten Raudssus","detail":"backlog","task_id":122,"ts":"2026-12-18T04:31:18Z"}
+{"action":"edit","agent":"api-docker-type-writer","detail":"done","task_id":118,"ts":"2026-12-19T06:40:14Z"}
+{"action":"edit","agent":"api-docker-type-writer","detail":"in-progress","task_id":117,"ts":"2026-12-19T06:42:21Z"}
+{"action":"edit","agent":"api-docker-type-writer","detail":"in-progress","task_id":117,"ts":"2026-12-19T06:46:38Z"}
+{"action":"move","agent":"api-docker-type-writer","detail":"done","task_id":117,"ts":"2026-12-19T06:46:44Z"}
+{"action":"move","agent":"api-docker-type-writer","detail":"in-progress","task_id":120,"ts":"2026-12-19T06:47:26Z"}
+{"action":"create","agent":"Torsten Raudssus","detail":"backlog","task_id":123,"ts":"2026-12-19T06:47:30Z"}
+{"action":"create","agent":"Torsten Raudssus","detail":"backlog","task_id":124,"ts":"2026-12-19T06:47:35Z"}
+{"action":"edit","agent":"api-docker-type-writer","detail":"in-progress","task_id":120,"ts":"2026-12-19T06:49:19Z"}
+{"action":"edit","agent":"api-docker-type-writer","detail":"in-progress","task_id":120,"ts":"2026-12-19T06:50:23Z"}
+{"action":"handoff","agent":"api-docker-type-writer","detail":"review","task_id":120,"ts":"2026-12-19T06:56:16Z"}
+{"action":"edit","agent":"api-docker-release-manager","detail":"review","task_id":120,"ts":"2026-12-19T07:00:33Z"}
+{"action":"move","agent":"api-docker-release-manager","detail":"done","task_id":120,"ts":"2026-12-19T07:00:39Z"}
+{"action":"move","agent":"api-docker-test-writer","detail":"in-progress","task_id":121,"ts":"2026-12-19T07:01:17Z"}
+{"action":"edit","agent":"api-docker-test-writer","detail":"in-progress","task_id":121,"ts":"2026-12-19T07:04:30Z"}
+{"action":"handoff","agent":"api-docker-test-writer","detail":"review","task_id":121,"ts":"2026-12-19T07:06:23Z"}
+{"action":"move","agent":"api-docker-test-writer","detail":"in-progress","task_id":121,"ts":"2026-12-19T07:07:12Z"}
+{"action":"edit","agent":"api-docker-test-writer","detail":"in-progress","task_id":121,"ts":"2026-12-19T07:07:18Z"}
+{"action":"handoff","agent":"api-docker-test-writer","detail":"review","task_id":121,"ts":"2026-12-19T07:07:24Z"}
+{"action":"edit","agent":"api-docker-release-manager","detail":"review","task_id":121,"ts":"2026-12-19T07:11:01Z"}
+{"action":"move","agent":"api-docker-release-manager","detail":"done","task_id":121,"ts":"2026-12-19T07:11:08Z"}
+{"action":"move","agent":"api-docker-test-writer","detail":"in-progress","task_id":122,"ts":"2026-12-19T07:11:47Z"}
+{"action":"edit","agent":"api-docker-test-writer","detail":"in-progress","task_id":122,"ts":"2026-12-19T07:12:13Z"}
+{"action":"handoff","agent":"api-docker-test-writer","detail":"review","task_id":122,"ts":"2026-12-19T07:16:49Z"}
+{"action":"edit","agent":"api-docker-release-manager","detail":"review","task_id":122,"ts":"2026-12-19T07:19:37Z"}
+{"action":"move","agent":"api-docker-release-manager","detail":"done","task_id":122,"ts":"2026-12-19T07:19:42Z"}
+{"action":"edit","agent":"api-docker-type-writer","detail":"done","task_id":117,"ts":"2026-12-19T07:24:09Z"}
+{"action":"edit","agent":"api-docker-release-manager","detail":"done","task_id":120,"ts":"2026-12-19T07:24:14Z"}
+{"action":"edit","agent":"api-docker-release-manager","detail":"done","task_id":121,"ts":"2026-12-19T07:24:20Z"}
+{"action":"edit","agent":"api-docker-release-manager","detail":"done","task_id":122,"ts":"2026-12-19T07:24:25Z"}
+{"action":"move","agent":"k123-k124","detail":"in-progress","task_id":123,"ts":"2026-12-19T08:21:57Z"}
+{"action":"edit","agent":"k123-k124","detail":"in-progress","task_id":123,"ts":"2026-12-19T08:22:02Z"}
+{"action":"move","agent":"k123-k124","detail":"in-progress","task_id":124,"ts":"2026-12-19T08:22:07Z"}
+{"action":"edit","agent":"k123-k124","detail":"in-progress","task_id":124,"ts":"2026-12-19T08:22:12Z"}
+{"action":"edit","agent":"k123-k124","detail":"in-progress","task_id":123,"ts":"2026-12-19T08:23:28Z"}
+{"action":"edit","agent":"k123-k124","detail":"in-progress","task_id":123,"ts":"2026-12-19T08:32:53Z"}
+{"action":"edit","agent":"k123-k124","detail":"in-progress","task_id":123,"ts":"2026-12-19T08:33:31Z"}
+{"action":"edit","agent":"k123-k124","detail":"in-progress","task_id":124,"ts":"2026-12-19T08:33:54Z"}
+{"action":"create","agent":"Torsten Raudssus","detail":"backlog","task_id":125,"ts":"2026-12-19T08:35:07Z"}
+{"action":"edit","agent":"k123-k124","detail":"in-progress","task_id":124,"ts":"2026-12-19T08:35:18Z"}
+{"action":"handoff","agent":"k123-k124","detail":"review","task_id":123,"ts":"2026-12-19T08:42:31Z"}
+{"action":"handoff","agent":"k123-k124","detail":"review","task_id":124,"ts":"2026-12-19T08:42:38Z"}
+{"action":"edit","agent":"Torsten Raudssus","detail":"review","task_id":123,"ts":"2026-12-19T08:45:19Z"}
+{"action":"move","agent":"Torsten Raudssus","detail":"done","task_id":123,"ts":"2026-12-19T08:45:25Z"}
+{"action":"edit","agent":"Torsten Raudssus","detail":"review","task_id":124,"ts":"2026-12-19T08:45:34Z"}
+{"action":"move","agent":"Torsten Raudssus","detail":"done","task_id":124,"ts":"2026-12-19T08:45:41Z"}
+{"action":"create","agent":"Torsten Raudssus","detail":"backlog","task_id":126,"ts":"2026-12-19T17:23:37Z"}
+{"action":"move","agent":"k126","detail":"in-progress","task_id":126,"ts":"2026-12-19T17:24:38Z"}
+{"action":"edit","agent":"k126","detail":"in-progress","task_id":126,"ts":"2026-12-19T17:24:44Z"}
+{"action":"handoff","agent":"k126","detail":"review","task_id":126,"ts":"2026-12-19T17:30:08Z"}
+{"action":"move","agent":"Torsten Raudssus","detail":"done","task_id":126,"ts":"2026-12-19T17:31:13Z"}
+{"action":"move","agent":"Torsten Raudssus","detail":"done","task_id":125,"ts":"2026-12-21T06:34:29Z"}
+{"action":"create","agent":"Torsten Raudssus","detail":"backlog","task_id":127,"ts":"2026-12-24T00:30:58Z"}
