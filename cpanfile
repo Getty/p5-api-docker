@@ -6,7 +6,7 @@ requires 'Import::Into';
 requires 'IO::Handle';
 requires 'IO::Socket::INET';
 requires 'IO::Socket::UNIX';
-requires 'JSON::MaybeXS';
+requires 'JSON::MaybeXS', '1.004000';   # ::true and ::false
 requires 'Log::Any';
 requires 'MIME::Base64';
 requires 'Module::Runtime';

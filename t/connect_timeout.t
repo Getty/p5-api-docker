@@ -5,6 +5,7 @@ use Test::More;
 use Errno;
 use File::Temp qw( tempdir );
 use IO::Socket::UNIX;
+use Socket qw( pack_sockaddr_un );
 use Time::HiRes qw( time );
 use API::Docker;
 use API::Docker::Error::Timeout;
@@ -39,6 +40,11 @@ sub _build__socket {
 }
 
 package main;
+
+# Strawberry Perl 5.24.4 has no AF_UNIX at all: building the address dies, so
+# neither a missing socket nor a listener can be had there.
+my $no_unix = eval { pack_sockaddr_un('probe.sock'); 1 }
+  ? undef : 'no Unix sockets in this perl';
 
 my $client = API::Docker->new(
   host        => 'unix:///nonexistent.sock',
@@ -120,6 +126,8 @@ subtest '_connect_expired: only the bound firing counts as a timeout' => sub {
 };
 
 subtest 'a missing socket still croaks the string it always did' => sub {
+  plan skip_all => $no_unix if $no_unix;
+
   my $missing = API::Docker->new(
     host            => 'unix:///nonexistent-api-docker-61.sock',
     api_version     => '1.41',
@@ -141,6 +149,8 @@ subtest 'a missing socket still croaks the string it always did' => sub {
 # the backlog is filled here, and then the bound has something to bound.
 subtest 'the real socket: a connect that would block raises the timeout'
   => sub {
+  plan skip_all => $no_unix if $no_unix;
+
   my $dir  = tempdir(CLEANUP => 1);
   my $path = $dir . '/backlog.sock';
   my $srv  = IO::Socket::UNIX->new(Local => $path, Listen => 1)

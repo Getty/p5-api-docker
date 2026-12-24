@@ -2,9 +2,10 @@
 use strict;
 use warnings;
 use Test::More;
+use Config;
 use File::Temp qw( tempdir );
 use IO::Socket::UNIX;
-use Socket qw( SOCK_STREAM );
+use Socket qw( SOCK_STREAM pack_sockaddr_un );
 use API::Docker;
 use API::Docker::Error::HTTP;
 
@@ -14,18 +15,28 @@ use API::Docker::Error::HTTP;
 # and the whole process died with status 141, with no exception at all.
 # Offline: a forked AF_UNIX listener stands in for dockerd.
 
-my $dir  = tempdir( CLEANUP => 1 );
-my $path = $dir.'/d.sock';
+# Strawberry Perl 5.24.4 has no AF_UNIX: already building the address dies.
+plan skip_all => 'no Unix sockets in this perl'
+  unless eval { pack_sockaddr_un('d.sock'); 1 };
+plan skip_all => 'fork unavailable'
+  unless $Config{d_fork} || $Config{d_pseudofork};
+
+my $dir     = tempdir( CLEANUP => 1 );
+my $servers = 0;
+my $path;
 
 # Serve one connection: read a little, answer, close without draining.
+# On Strawberry Perl 5.34.3 and 5.36.3 the second listen, after the first
+# scenario, failed with "Bad file descriptor"; the cause is unknown. Each
+# scenario is a subtest, so a listen that fails skips only its own.
 sub serve_once {
   my ( $reply ) = @_;
-  unlink $path;
+  $path = $dir.'/d'.++$servers.'.sock';
   my $srv = IO::Socket::UNIX->new(
     Local => $path, Listen => 1, Type => SOCK_STREAM,
   ) or plan skip_all => 'cannot listen: '.$!;
   my $pid = fork;
-  plan skip_all => 'fork unavailable' unless defined $pid;
+  die 'fork: '.$! unless defined $pid;
   if ( !$pid ) {
     my $c = $srv->accept;
     my $buf;
@@ -44,17 +55,17 @@ my $reply = "HTTP/1.1 413 Request Entity Too Large\r\n"
   .'Content-Length: '.length($json)."\r\n"
   ."Connection: close\r\n\r\n".$json;
 
-my $docker = API::Docker->new(
-  host => 'unix://'.$path, api_version => '1.41',
-);
-
 # Run the call in a child, so a SIGPIPE shows up as a wait status instead of
 # ending the test run, and report what happened.
 sub attempt {
   my ( $r ) = @_;
   my $srv_pid = serve_once($r);
+  my $docker  = API::Docker->new(
+    host => 'unix://'.$path, api_version => '1.41',
+  );
   pipe my $rd, my $wr or die $!;
   my $pid = fork;
+  die 'fork: '.$! unless defined $pid;
   if ( !$pid ) {
     close $rd;
     my $ok = eval {
@@ -87,7 +98,7 @@ my $early_answer_lost = $^O eq 'MSWin32'
     .'not reach the caller (the write fails with EINVAL first)'
   : undef;
 
-{
+subtest 'an answer before the body is read' => sub {
   my ( $status, $cls, $msg ) = attempt($reply);
   is $status, 0, 'the process survives a daemon that closes early'
     or diag 'wait status '.$status;
@@ -101,13 +112,13 @@ my $early_answer_lost = $^O eq 'MSWin32'
   like $msg // '', $early_answer_lost ? qr{/build} : qr/413/,
     $early_answer_lost ? 'and the message names the endpoint'
       : 'and the message carries the status';
-}
+};
 
-{
+subtest 'a close without any answer' => sub {
   my ( $status, $cls, $msg ) = attempt(undef);
   is $status, 0, 'no answer at all: still no signal';
   isnt $cls // '', 'ok', 'it croaks';
   like $msg // '', qr{/build}, 'the transport error names the endpoint';
-}
+};
 
 done_testing;
