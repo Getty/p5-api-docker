@@ -1,0 +1,24 @@
+---
+class: standard
+created: 2026-12-24T00:30:58Z
+id: 127
+priority: high
+started: 2026-12-24T00:46:07Z
+status: review
+tags:
+- windows
+- cpantesters
+title: 'Windows CPAN Testers failures of 0.007: JSON::MaybeXS floor and AF_UNIX test
+  skips'
+updated: 2026-12-24T05:13:46Z
+---
+
+Three Windows FAIL reports on 0.007 (perl 5.24.4, 5.34.3, 5.36.3): JSON::MaybeXS::true/false need 1.004000 while cpanfile names no floor; t/request_write.t dies or breaks its plan where an AF_UNIX listener is unavailable; t/connect_timeout.t dies where perl has no AF_UNIX. Roter Test, Fix, volle Suite.
+
+Fix im Arbeitsbaum, nicht committet: cpanfile JSON::MaybeXS 1.004000, t/cpanfile.t (neu), t/request_write.t, t/connect_timeout.t, Changes. prove -lr t/ 58 Dateien, 836 Tests PASS. Windows nur per Stellvertreter auf Linux nachgestellt.
+
+Nacharbeit nach Review: request_write.t mit zwei Subtests, fork-Probe vorab, Kommentar nur Gemessenes, Changes-Wortlaut, .tmp entfernt. prove -lr t 58 Dateien, 830 Tests PASS. Nicht committet; Windows-Lauf offen.
+
+2026-12-24 01:05 Committed on main. Before the release: Windows smoke on every Strawberry Perl (hub: bin/smoke --remote machoke --perl all p5-api-docker).
+
+Nach Windows-Lauf: cpanfile Moo 2.002002 (Konstruktorfehler nennen sonst Moo-Code statt Aufrufer), t/tls.t strenger, t/transport_shape.t is_bool statt Stringform, Changes. prove -lr t lokal 831 Tests und perl:5.20 mit Cpanel 3.0217 816 Tests PASS. Nicht committet; Windows-Lauf auf diesem Stand offen.
